@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1: NodeMCU + Arduino IDE + Blink + Blynk Quickstart</title>
+    <style>
+        :root {
+            --primary: #1e3d59;
+            --secondary: #ff6e40;
+            --bg-body: #f5f7fa;
+            --bg-card: #ffffff;
+            --text-main: #333333;
+            --text-light: #666666;
+            --border: #e1e4e8;
+            --note-bg: #e1f5fe;
+            --note-border: #03a9f4;
+            --warning-bg: #fff3e0;
+            --warning-border: #ff9800;
+            --mentor-bg: #f3e5f5;
+            --mentor-border: #9c27b0;
+            --student-bg: #e8f5e9;
+            --student-border: #4caf50;
+            --danger-bg: #ffebee;
+            --danger-border: #f44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--primary);
+            margin-top: 1.5em;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h2 {
+            font-size: 1.5em;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+
+        .meta-item strong {
+            display: block;
+            font-size: 0.9em;
+            color: #bbdefb;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+
+        .callout {
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            border-left: 5px solid;
+        }
+
+        .note-box { background: var(--note-bg); border-color: var(--note-border); }
+        .warning-box { background: var(--warning-bg); border-color: var(--warning-border); }
+        .mentor-box { background: var(--mentor-bg); border-color: var(--mentor-border); }
+        .student-box { background: var(--student-bg); border-color: var(--student-border); }
+        .danger-box { background: var(--danger-bg); border-color: var(--danger-border); }
+
+        .callout-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.9em;
+        }
+
+        .note-box .callout-title { color: #0277bd; }
+        .warning-box .callout-title { color: #e65100; }
+        .mentor-box .callout-title { color: #6a1b9a; }
+        .student-box .callout-title { color: #2e7d32; }
+        .danger-box .callout-title { color: #c62828; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f3f5;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        pre {
+            background: #2d2d2d;
+            color: #ccc;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: #f1f3f5;
+            color: #d63384;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul, ol { padding-left: 25px; }
+        li { margin-bottom: 8px; }
+
+        .toc {
+            background: #f8f9fa;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+        }
+        .toc ul { list-style-type: none; padding-left: 0; }
+        .toc li { margin-bottom: 5px; }
+        .toc a { color: var(--primary); text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+
+        .step-number {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            text-align: center;
+            border-radius: 50%;
+            line-height: 24px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        .checklist-item input[type="checkbox"] {
+            margin-top: 5px;
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. HEADER TÀI LIỆU -->
+    <h1>TÀI LIỆU HƯỚNG DẪN THỰC HÀNH MENTOR-GUIDED</h1>
+    <div class="meta-grid">
+        <div class="meta-item">
+            <strong>Tên bài Lab</strong>
+            Lab 1: NodeMCU, Arduino IDE & Trạm kết nối IoT đầu tiên (Blynk Quickstart)
+        </div>
+        <div class="meta-item">
+            <strong>Chuỗi học phần</strong>
+            Hệ sinh thái IoT / Embedded 8 Labs
+        </div>
+        <div class="meta-item">
+            <strong>Nhóm kỹ năng chính</strong>
+            Setup IDE, Quản lý Driver, Upload Code, IoT Cloud Cơ Bản
+        </div>
+        <div class="meta-item">
+            <strong>Mức độ / Vị trí</strong>
+            Cơ bản (Beginner) - Tầng 1 / Lab 1 trong 8
+        </div>
+    </div>
+
+    <!-- MỤC LỤC -->
+    <div class="toc">
+        <strong>Mục Lục Nhanh:</strong>
+        <ul>
+            <li><a href="#tong-quan">2. Tổng quan Lab</a></li>
+            <li><a href="#ban-chat">3. Bản chất của bài Lab</a></li>
+            <li><a href="#muc-tieu">4. Mục tiêu giảng dạy / học tập</a></li>
+            <li><a href="#kien-thuc">5. Kiến thức nền sinh viên cần có</a></li>
+            <li><a href="#chuan-bi">6. Chuẩn bị trước giờ Lab</a></li>
+            <li><a href="#phan-tich-ht">7. Phân tích hệ thống & Kiến trúc</a></li>
+            <li><a href="#tham-so">8. Các tham số cần cá nhân hóa</a></li>
+            <li><a href="#quy-trinh">9. Quy trình thực hành từng bước</a></li>
+            <li><a href="#hoi-dap">10. Sinh viên cần trả lời trước khi code</a></li>
+            <li><a href="#canh-bao-code">11. KHÔNG ĐƯỢC COPY CODE MÙ QUÁNG</a></li>
+            <li><a href="#phan-tich-code">12. Phân tích Code theo từng khối chức năng</a></li>
+            <li><a href="#checklist">13. Checklist trước & sau khi chạy</a></li>
+            <li><a href="#debug">14. Debug và Xử lý sự cố</a></li>
+            <li><a href="#danh-gia">15. Câu hỏi tự đánh giá & Bài mở rộng</a></li>
+            <li><a href="#mentor">16. Ghi chú Mentoring cho Giảng viên</a></li>
+        </ul>
+    </div>
+
+    <!-- 2. TỔNG QUAN LAB -->
+    <h2 id="tong-quan">2. Tổng quan Lab</h2>
+    <div class="section-card">
+        <p><strong>Tên chuẩn hóa:</strong> Xây dựng Pipeline lập trình phần cứng từ PC đến mạch NodeMCU ESP8266 và bước đầu kết nối Blynk Cloud.</p>
+        <p><strong>Chủ đề kỹ thuật chính:</strong> Driver COM Port, Môi trường Arduino IDE, Biên dịch (Compile) & Nạp (Upload) chương trình, Giao tiếp GPIO cơ bản (LED tích hợp), Nền tảng IoT Blynk.</p>
+        <p><strong>Vị trí trong hệ thống 8 tầng năng lực:</strong> Lab này thuộc <strong>Tầng 1 (Nền tảng board và IDE)</strong>, đồng thời giới thiệu sớm một phần <strong>Tầng 3 (Dashboard IoT)</strong> nhằm tạo động lực (quick win) cho sinh viên.</p>
+        <ul>
+            <li><strong>Tính kế thừa:</strong> Không có. Đây là điểm bắt đầu.</li>
+            <li><strong>Chuẩn bị cho Lab sau:</strong> Cung cấp kỹ năng sống còn (nạp code thành công) để Lab 2 có thể tập trung hoàn toàn vào đấu nối phần cứng ngoại vi (Nút nhấn, DHT11, LCD) mà không bị kẹt lại ở lỗi phần mềm/driver.</li>
+        </ul>
+    </div>
+
+    <!-- 3. BẢN CHẤT CỦA BÀI LAB -->
+    <h2 id="ban-chat">3. Bản chất của bài Lab</h2>
+    <div class="note-box callout">
+        <span class="callout-title">Bản chất kỹ thuật</span>
+        <p>Lab 1 không đơn thuần là làm cho đèn LED chớp tắt hay bấm nút trên điện thoại. Bản chất cốt lõi của Lab này là <strong>thiết lập và xác thực "Đường ống dữ liệu" (Pipeline)</strong> cho toàn bộ khóa học.</p>
+        <p><strong>Các bài toán cốt lõi được giải quyết:</strong></p>
+        <ol>
+            <li><strong>Giao tiếp Máy tính - Mạch (PC - Board):</strong> Làm sao để PC nhận diện mạch (Driver CH340/CP210x), tạo ra cổng giao tiếp ảo (COM Port) để truyền file nhị phân (firmware) xuống vi điều khiển.</li>
+            <li><strong>Xác thực sức khỏe vi điều khiển:</strong> Chương trình "Blink" (Chớp tắt LED) chính là <em>"Hello World"</em> của thế giới nhúng. Nếu LED nháy đúng ý, chứng tỏ: Mạch không hỏng, cáp USB truyền được data, IDE biên dịch đúng, quá trình nạp (upload) thành công.</li>
+            <li><strong>Kết nối Internet & Cloud:</strong> Thử nghiệm thư viện Wi-Fi và kiến trúc Client-Server thông qua Blynk Quickstart. Bản chất là mạch đóng vai trò Client, kết nối mạng WiFi cục bộ, gửi/nhận tín hiệu MQTT (ngầm định) lên máy chủ Blynk.</li>
+        </ol>
+        <p><em>Nếu sinh viên chỉ làm theo thao tác (click, copy) mà không hiểu đường đi của dữ liệu, ngay khi cắm sai cáp, chọn sai cổng COM, hay rớt mạng WiFi, các em sẽ hoàn toàn tê liệt ở các Lab tiếp theo.</em></p>
+    </div>
+
+    <!-- 4. MỤC TIÊU GIẢNG DẠY / HỌC TẬP -->
+    <h2 id="muc-tieu">4. Mục tiêu giảng dạy / học tập</h2>
+    <div class="section-card">
+        <p>Sau khi hoàn thành bài Lab này, sinh viên phải CÓ KHẢ NĂNG:</p>
+        <ol>
+            <li><strong>Cài đặt và cấu hình</strong> đúng Driver (CH340/CP210x) để máy tính nhận diện board NodeMCU qua cổng COM.</li>
+            <li><strong>Tích hợp</strong> thành công ESP8266 Board Package vào Arduino IDE qua URL.</li>
+            <li><strong>Biên dịch và nạp (Upload)</strong> thành công một chương trình cơ bản (Blink) xuống vi điều khiển.</li>
+            <li><strong>Phân biệt</strong> được quá trình nạp code (từ PC xuống Mạch) và quá trình Mạch thực thi code (kết nối Internet).</li>
+            <li><strong>Tạo cấu hình</strong> thiết bị (Device) trên Blynk Cloud, lấy đúng thông tin <code>Auth Token</code>.</li>
+            <li><strong>Giải thích</strong> được khái niệm Virtual Pin (Chân ảo) của Blynk khác biệt thế nào với GPIO (Chân vật lý) của phần cứng.</li>
+        </ol>
+    </div>
+
+    <!-- 5. KIẾN THỨC NỀN SINH VIÊN CẦN CÓ -->
+    <h2 id="kien-thuc">5. Kiến thức nền sinh viên cần hiểu trước khi làm</h2>
+    <div class="section-card">
+        <ul>
+            <li><strong>Vi điều khiển (MCU) là gì?</strong> Là một máy tính thu nhỏ. Để nó hoạt động, ta phải viết lệnh (trên PC), dịch ra mã máy, và "bơm" (nạp/upload) vào bộ nhớ Flash của MCU.</li>
+            <li><strong>COM Port (Cổng COM ảo):</strong> Khi cắm cáp USB, chip nạp trên board (CH340 hoặc CP2102) sẽ giả lập một cổng COM (VD: COM3, COM6 trên Windows) để PC có thể giao tiếp nối tiếp (Serial) với ESP8266. Không có cổng COM = PC và Board bị "mù" tiếng nói với nhau.</li>
+            <li><strong>Baud Rate (Tốc độ truyền baud):</strong> Tốc độ giao tiếp Serial (vd: 115200 bps). Hai bên (PC và MCU) phải nói cùng tốc độ thì mới không ra ký tự rác.</li>
+            <li><strong>Active Low vs Active High (Logic mức thấp/cao):</strong> Trên ESP8266, đèn LED tích hợp (LED_BUILTIN - thường gắn với chân D4/GPIO2) được đấu theo kiểu <em>Active Low</em>. Nghĩa là: Xuất tín hiệu <code>LOW (0V)</code> thì đèn <strong>SÁNG</strong>, xuất <code>HIGH (3.3V)</code> thì đèn <strong>TẮT</strong>. Rất nhiều sinh viên nhầm lẫn chỗ này.</li>
+            <li><strong>Blynk Virtual Pin (Chân ảo):</strong> Là một "biến số" nằm trên máy chủ Blynk (ký hiệu V0, V1...). Nó KHÔNG PHẢI là chân cắm điện trên mạch. Nó dùng làm cầu nối dữ liệu: Điện thoại thay đổi giá trị V0 -> Server Blynk -> Code ESP8266 đọc V0 -> Code ra lệnh bật/tắt chân vật lý (GPIO).</li>
+        </ul>
+    </div>
+
+    <!-- 6. CHUẨN BỊ TRƯỚC GIỜ LAB -->
+    <h2 id="chuan-bi">6. Chuẩn bị trước giờ Lab</h2>
+    <table>
+        <tr>
+            <th>Phân loại</th>
+            <th>Yêu cầu cụ thể</th>
+        </tr>
+        <tr>
+            <td><strong>Phần cứng</strong></td>
+            <td>
+                - 1 x Board NodeMCU ESP8266 (Phiên bản V2 hoặc V3).<br>
+                - 1 x Cáp MicroUSB (<strong>Cực kỳ quan trọng:</strong> Phải là cáp có chức năng truyền dữ liệu (Data), không dùng cáp sạc điện thoại chỉ có chức năng sạc).
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Phần mềm</strong></td>
+            <td>
+                - Arduino IDE (Bản 1.8.x hoặc 2.x).<br>
+                - Driver CH340 hoặc CP210x đã tải sẵn.
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Thư viện & Package</strong></td>
+            <td>
+                - Link ESP8266 Board Manager: <code>http://arduino.esp8266.com/stable/package_esp8266com_index.json</code><br>
+                - Thư viện <code>Blynk</code> (cài qua Library Manager trong IDE).
+            </td>
+        </tr>
+        <tr>
+            <td><strong>Tài khoản & Hạ tầng</strong></td>
+            <td>
+                - Email cá nhân để đăng ký tài khoản tại <code>blynk.cloud</code>.<br>
+                - Máy tính kết nối Internet.<br>
+                - Mạng Wi-Fi (biết rõ Tên SSID và Mật khẩu). <em>Lưu ý: ESP8266 chỉ hỗ trợ Wi-Fi 2.4GHz, không hỗ trợ 5GHz hay Wi-Fi doanh nghiệp bắt đăng nhập web (Captive Portal). Khuyên dùng điểm phát sóng (Hotspot) từ điện thoại.</em>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 7. PHÂN TÍCH HỆ THỐNG & SƠ ĐỒ KẾT NỐI -->
+    <h2 id="phan-tich-ht">7. Phân tích Hệ thống & Kiến trúc tương tác</h2>
+    
+    <div class="section-card">
+        <h3>A. Giai đoạn 1: Nạp Code (Từ PC xuống Board)</h3>
+        <p><strong>Dòng chảy:</strong> Mã nguồn (C/C++) → Arduino IDE (Biên dịch thành file .bin) → Driver CH340 → Cáp USB → Chip nạp trên NodeMCU → Bộ nhớ Flash ESP8266.</p>
+        <p><em>Nếu cáp hỏng data hoặc sai Driver: Quá trình đứt gãy ngay ở bước truyền USB.</em></p>
+
+        <h3>B. Giai đoạn 2: Điều khiển IoT qua Blynk</h3>
+        <pre>
+[Ứng dụng Web/App Blynk]  --(Internet)-->  [Blynk Cloud Server]  --(Internet/WiFi)-->  [NodeMCU ESP8266]
+   - Nút nhấn (Switch)                       - Lưu trạng thái V0                       - Đọc WiFi SSID/Pass
+   - Gắn với chân ảo V0                      - Auth Token xác thực                     - Kết nối Blynk qua Token
+   - Gửi giá trị (0 hoặc 1)                                                            - Kích hoạt BLYNK_WRITE(V0)
+                                                                                       - Đổi trạng thái chân vật lý LED
+        </pre>
+        <p><strong>Kiến trúc phần cứng:</strong> Ở Lab 1, chúng ta chưa cắm linh kiện rời. Hệ thống tận dụng LED_BUILTIN (đèn LED màu xanh dương hàn sẵn trên board mạch), thường nằm gần chip ESP8266. Chân này nối nội bộ với chân D4 (GPIO2) của vi điều khiển.</p>
+    </div>
+
+    <!-- 8. CÁC THAM SỐ CẦN CÁ NHÂN HÓA -->
+    <h2 id="tham-so">8. Các tham số cần cá nhân hóa</h2>
+    <div class="warning-box callout">
+        <span class="callout-title">Bắt buộc phải thay đổi trong Code!</span>
+        <p>Code mẫu của Blynk mang tính chất hướng dẫn. Nếu sinh viên copy nguyên xi và chạy, hệ thống sẽ KHÔNG THỂ HOẠT ĐỘNG. Các tham số sau PHẢI được đổi thành của riêng sinh viên:</p>
+        <table>
+            <tr>
+                <th>Tham số</th>
+                <th>Ý nghĩa & Vị trí lấy</th>
+                <th>Ví dụ đúng</th>
+                <th>Hậu quả nếu điền sai</th>
+            </tr>
+            <tr>
+                <td><code>WIFI_SSID</code></td>
+                <td>Tên mạng Wi-Fi (2.4GHz) nơi thực hành.</td>
+                <td><code>"SinhVien_Wifi"</code></td>
+                <td>Board báo <code>Connecting to WiFi...</code> mãi mãi, không vào được Internet.</td>
+            </tr>
+            <tr>
+                <td><code>WIFI_PASS</code></td>
+                <td>Mật khẩu của mạng Wi-Fi tương ứng.</td>
+                <td><code>"12345678"</code></td>
+                <td>Không kết nối được Wi-Fi. (Nếu wifi không pass, để <code>""</code>).</td>
+            </tr>
+            <tr>
+                <td><code>BLYNK_AUTH_TOKEN</code></td>
+                <td>Chìa khóa định danh thiết bị của bạn trên Cloud. Lấy ở mục Device Info trên Web Blynk.</td>
+                <td><code>"QfcaL1NM...p402m"</code></td>
+                <td>Có Wi-Fi nhưng thiết bị báo <em>"Invalid Auth Token"</em>. Bạn đang điều khiển nhầm vào mạch của người khác (hoặc không ai cả).</td>
+            </tr>
+            <tr>
+                <td><code>COM Port</code></td>
+                <td>Cổng ảo (Chọn trong Tools > Port của IDE).</td>
+                <td><code>COM6</code> (Windows) / <code>/dev/cu.usbserial</code> (Mac)</td>
+                <td>Nhấn Upload báo lỗi <code>Failed to connect to ESP8266: Timed out waiting for packet header</code>.</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- 9. QUY TRÌNH THỰC HÀNH TỪNG BƯỚC -->
+    <h2 id="quy-trinh">9. Quy trình thực hành từng bước (Workflow)</h2>
+    <div class="section-card">
+        <h3><span class="step-number">1</span> Setup Môi trường & Nhận diện mạch</h3>
+        <ul>
+            <li><strong>Mục đích:</strong> Đảm bảo PC giao tiếp được với NodeMCU.</li>
+            <li><strong>Hành động:</strong> 
+                <ol>
+                    <li>Cắm mạch vào PC qua cáp USB. Cáp tốt sẽ thấy đèn trên mạch chớp nhẹ 1 cái.</li>
+                    <li>Mở Device Manager (Windows) -> Cấp <code>Ports (COM & LPT)</code>.</li>
+                    <li>Nếu thấy <em>USB-SERIAL CH340 (COMx)</em> hoặc <em>CP210x...</em> -> Ghi nhớ số COMx. Chuyển sang Bước 2.</li>
+                    <li>Nếu thấy dấu chấm than vàng hoặc "Unknown Device" -> Cài Driver tương ứng (CH341SER.exe). Rút cáp cắm lại.</li>
+                </ol>
+            </li>
+        </ul>
+
+        <h3><span class="step-number">2</span> Cấu hình Arduino IDE cho ESP8266</h3>
+        <ul>
+            <li><strong>Mục đích:</strong> Dạy Arduino IDE cách hiểu ngôn ngữ của chip ESP8266.</li>
+            <li><strong>Hành động:</strong>
+                <ol>
+                    <li>Mở IDE: <code>File</code> > <code>Preferences</code>. Dán link json vào <em>Additional Boards Manager URLs</em>. Nhấn OK.</li>
+                    <li><code>Tools</code> > <code>Board</code> > <code>Boards Manager</code>. Tìm "esp8266", cài đặt gói của <em>ESP8266 Community</em>. (Mất 2-5 phút).</li>
+                    <li><code>Tools</code> > <code>Board</code> > Chọn <strong>NodeMCU 1.0 (ESP-12E Module)</strong>.</li>
+                    <li><code>Tools</code> > <code>Port</code> > Chọn đúng cổng COM đã ghi nhớ ở Bước 1.</li>
+                </ol>
+            </li>
+        </ul>
+
+        <h3><span class="step-number">3</span> Cột mốc 1: Nạp thành công chương trình "Blink" (Local)</h3>
+        <ul>
+            <li><strong>Mục đích:</strong> Test chức năng nạp code và phần cứng trước khi đụng tới mạng mẽo. <em>Tuyệt đối không bỏ qua bước này.</em></li>
+            <li><strong>Hành động:</strong>
+                <ol>
+                    <li>Mở <code>File</code> > <code>Examples</code> > <code>01.Basics</code> > <code>Blink</code>.</li>
+                    <li>Nhấn nút <strong>Upload</strong> (Hình mũi tên ngang).</li>
+                    <li><strong>Dấu hiệu đúng:</strong> Console chạy % (Writing at 0x... 100%), mạch chớp đèn liên tục khi nạp. Sau khi xong, đèn LED xanh trên module ESP8266 sẽ nháy 1 giây sáng, 1 giây tắt.</li>
+                </ol>
+            </li>
+        </ul>
+
+        <h3><span class="step-number">4</span> Thiết lập Blynk Cloud</h3>
+        <ul>
+            <li><strong>Mục đích:</strong> Tạo Server ảo để quản lý mạch.</li>
+            <li><strong>Hành động:</strong>
+                <ol>
+                    <li>Đăng nhập <code>blynk.cloud</code>. Chọn <strong>Blynk Quickstart</strong>.</li>
+                    <li>Chọn Hardware: <strong>ESP8266</strong>, Connection: <strong>WiFi</strong>. IDE: <strong>Arduino</strong>.</li>
+                    <li>Trong Arduino IDE, vào Library Manager cài đặt thư viện <strong>Blynk</strong>.</li>
+                    <li>Copy đoạn code mẫu từ giao diện Web Blynk.</li>
+                </ol>
+            </li>
+        </ul>
+
+        <h3><span class="step-number">5</span> Cột mốc 2: Kết nối vạn vật (Blynk Quickstart)</h3>
+        <ul>
+            <li><strong>Mục đích:</strong> Code chức năng điều khiển LED qua mạng.</li>
+            <li><strong>Hành động:</strong> Dán code vừa copy vào IDE. Bổ sung tham số WiFi. Phân tích logic code (xem mục bên dưới). Nhấn Upload. Mở Serial Monitor (Baud rate 115200) quan sát mạch báo <em>"Ready (ping: ...ms)"</em>. Trở lại Web Dashboard bấm nút để bật tắt LED.</li>
+        </ul>
+    </div>
+
+    <!-- 10. SINH VIÊN CẦN TRẢ LỜI TRƯỚC KHI CODE -->
+    <h2 id="hoi-dap">10. Sinh viên cần trả lời trước khi được xem/sửa Code</h2>
+    <div class="student-box callout">
+        <span class="callout-title">Dừng lại! Trả lời 6 câu hỏi này cho Mentor/Giảng viên:</span>
+        <ol>
+            <li>Trong bài lab này, thiết bị nào đóng vai trò Input (đưa ra lệnh), thiết bị nào đóng vai trò Output (thực thi)?</li>
+            <li>Chân vật lý điều khiển đèn LED trên mạch NodeMCU là chân nào? Tín hiệu xuất ra LOW hay HIGH thì đèn sáng?</li>
+            <li>Để mạch biết nó thuộc về tài khoản Cloud của ai, ta cần khai báo hằng số gì trong code? Lấy nó ở đâu?</li>
+            <li>Nếu mang mạch ESP8266 về phòng trọ (mạng WiFi khác trên lớp), ta có cần sửa code và nạp lại không? Vì sao?</li>
+            <li>Chân ảo <code>V0</code> trong Blynk có dùng để cắm dây điện vào không? Nó có tác dụng gì?</li>
+            <li>Nếu cáp USB của bạn bị hỏng đường truyền Data (chỉ có điện), Arduino IDE sẽ báo lỗi gì khi Upload?</li>
+        </ol>
+    </div>
+
+    <!-- 11. KHÔNG ĐƯỢC COPY CODE MÙ QUÁNG -->
+    <h2 id="canh-bao-code">11. KHÔNG ĐƯỢC COPY CODE MÙ QUÁNG</h2>
+    <div class="danger-box callout">
+        <span class="callout-title">Chống "Học Vẹt" phần cứng</span>
+        <p>Rất nhiều sinh viên nghĩ rằng: <em>"Chỉ cần bôi đen code, copy, paste, sửa đúng WiFi, bấm Upload là xong Lab".</em> Đây là cách học <strong>HỦY DIỆT</strong> tư duy kỹ sư.</p>
+        <p><strong>5 dấu hiệu chứng tỏ bạn chưa hiểu bài:</strong></p>
+        <ul>
+            <li>Không phân biệt được lỗi do Code (C++) hay lỗi do Phần cứng (cáp cắm, port).</li>
+            <li>Không hiểu vì sao phải dùng hàm <code>Blynk.run()</code> trong loop.</li>
+            <li>Không biết cách đổi từ chân LED_BUILTIN sang một chân nối LED rời (ví dụ D1, D2).</li>
+            <li>Thấy đèn không sáng liền vội vàng nạp lại code mà không mở Serial Monitor xem log.</li>
+            <li>Không hiểu đoạn mã <code>abs(led_state - 1)</code> có nghĩa là gì.</li>
+        </ul>
+        <p><strong>Cách dùng AI (ChatGPT/Gemini) đúng:</strong> Đừng yêu cầu AI <em>"Viết cho tôi code ESP8266 điều khiển Blynk"</em>. Hãy đưa đoạn code trong tài liệu cho AI và hỏi: <em>"Hãy giải thích từng dòng của hàm BLYNK_WRITE giúp tôi"</em>.</p>
+    </div>
+
+    <!-- 12. PHÂN TÍCH CODE THEO TỪNG KHỐI -->
+    <h2 id="phan-tich-code">12. Phân tích Code theo từng khối chức năng</h2>
+    <div class="section-card">
+        <h3>Khối 1: Định danh thiết bị trên Cloud</h3>
+        <pre><code>#define BLYNK_TEMPLATE_ID "TMPLxxxxxx"
+#define BLYNK_DEVICE_NAME "Quickstart Device"
+#define BLYNK_AUTH_TOKEN  "Chuoikitudai..."
+#define BLYNK_PRINT Serial</code></pre>
+        <p><strong>Giải thích:</strong> 3 dòng đầu cung cấp "Hộ chiếu" để mạch đi qua cửa khẩu Blynk. Phải đặt TẤT CẢ các <code>#define BLYNK_TEMPLATE_ID</code> lên trên cùng, trước bất kỳ thư viện nào. Dòng số 4 cho phép thư viện in log ra Serial Monitor để ta debug.<br>
+        <strong>Sửa sai:</strong> Thiếu Auth Token -> Mạch báo lỗi không cấp quyền. Copy thiếu nháy kép <code>""</code> -> Báo lỗi cú pháp (Syntax Error) khi biên dịch.</p>
+
+        <h3>Khối 2: Khai báo thư viện và thông tin Mạng</h3>
+        <pre><code>#include &lt;ESP8266WiFi.h&gt;
+#include &lt;BlynkSimpleEsp8266.h&gt;
+
+char ssid[] = "Ten_WiFi_Cua_Ban";
+char pass[] = "Mat_Khau_WiFi";
+int led_state = 0; // Biến lưu trạng thái LED
+</code></pre>
+        <p><strong>Giải thích:</strong> Cung cấp vũ khí cho MCU: thư viện WiFi để kết nối Router, thư viện Blynk để "nói chuyện" với server. Khai báo mảng ký tự chứa tên mạng/pass.<br>
+        <strong>Lỗi thường gặp:</strong> Viết sai hoa/thường tên WiFi. Board ESP8266 cực kỳ nhạy cảm với chữ hoa chữ thường trong SSID và Pass.</p>
+
+        <h3>Khối 3: Hàm ngắt xử lý Dữ liệu từ Cloud gửi xuống (QUAN TRỌNG)</h3>
+        <pre><code>// Hàm này tự động kích hoạt khi có sự thay đổi trên chân ẢO V0 (Ví dụ: bạn bấm nút trên web)
+BLYNK_WRITE(V0)
+{
+  // 1. Đọc giá trị do App gửi xuống chân V0 (0 hoặc 1)
+  led_state = param.asInt(); 
+
+  // 2. Xử lý nghịch đảo logic (Do LED trên board NodeMCU là Active Low)
+  // Nếu App gửi 1 (ON): led_state = 1 -> abs(1-1) = 0 (LOW) -> Đèn SÁNG.
+  // Nếu App gửi 0 (OFF): led_state = 0 -> abs(0-1) = 1 (HIGH) -> Đèn TẮT.
+  digitalWrite(LED_BUILTIN, abs(led_state - 1));
+
+  // 3. Phản hồi trạng thái lên chân V1 (để update giao diện Web)
+  Blynk.virtualWrite(V1, led_state);
+}</code></pre>
+        <p><strong>Giải thích:</strong> Đây là trái tim của giao tiếp IoT. Chân <code>V0</code> đại diện cho nút nhấn trên giao diện Web. Chữ <code>WRITE</code> mang nghĩa: <em>"Server Blynk ĐANG GHI dữ liệu xuống mạch của bạn"</em>.<br>
+        <strong>Hậu quả nếu bỏ qua:</strong> Bấm nút trên web, ứng dụng vẫn phản hồi nhưng mạch phần cứng không có bất kỳ hành động nào vì thiếu hàm đón nhận tín hiệu.</p>
+
+        <h3>Khối 4: Khởi tạo (Setup) và Vòng lặp chính (Loop)</h3>
+        <pre><code>void setup() {
+  Serial.begin(115200);           // Bật cổng Serial để in Log
+  pinMode(LED_BUILTIN, OUTPUT);   // Cấu hình chân LED là Output (xất tín hiệu)
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass); // Bắt đầu kết nối (WiFi + Server)
+}
+
+void loop() {
+  Blynk.run();  // Liên tục kiểm tra xem có ai gửi lệnh đến hay cần phản hồi gì không
+}</code></pre>
+        <p><strong>Giải thích:</strong> Hàm <code>setup()</code> chạy 1 lần duy nhất khi cấp nguồn. <code>Blynk.begin()</code> là hàm "chặn" (blocking), nó sẽ cố gắng kết nối WiFi. Nếu sai pass wifi, code sẽ kẹt ở đây mãi mãi (không xuống loop được).<br>
+        Trong <code>loop()</code>, chỉ để duy nhất <code>Blynk.run()</code>. <strong>Tuyệt đối không dùng <code>delay()</code> trong vòng lặp này.</strong> Nếu MCU dùng thời gian để "ngủ" (delay), nó sẽ mất kết nối với Server (Blynk Heartbeat Timeout).</p>
+    </div>
+
+    <!-- 13. CHECKLIST -->
+    <h2 id="checklist">13. Checklist Thực hành</h2>
+    <div class="section-card">
+        <h3>A. Checklist Trước khi nhấn Upload</h3>
+        <div class="checklist-item"><input type="checkbox"> 1. Đã chọn đúng Board: NodeMCU 1.0 (ESP-12E Module)?</div>
+        <div class="checklist-item"><input type="checkbox"> 2. Đã chọn đúng cổng COM (không phải COM1/COM mặc định của PC)?</div>
+        <div class="checklist-item"><input type="checkbox"> 3. Đã thay Auth Token của chính mình chưa?</div>
+        <div class="checklist-item"><input type="checkbox"> 4. Đã thay tên/Pass WiFi chính xác (không có dấu cách thừa) chưa?</div>
+        <div class="checklist-item"><input type="checkbox"> 5. Cáp đang cắm có chắc chắn không bị lỏng lẻo?</div>
+
+        <h3>B. Checklist Quan sát Sau khi chạy</h3>
+        <div class="checklist-item"><input type="checkbox"> 1. Mở Serial Monitor, chỉnh baud rate góc phải dưới về <strong>115200</strong>.</div>
+        <div class="checklist-item"><input type="checkbox"> 2. Bấm nút <code>RST</code> (Reset) trên board NodeMCU 1 lần.</div>
+        <div class="checklist-item"><input type="checkbox"> 3. Quan sát Serial: Thấy dòng chữ <code>Connected to WiFi</code>.</div>
+        <div class="checklist-item"><input type="checkbox"> 4. Quan sát Serial: Thấy Logo Blynk và chữ <code>Ready (ping: xxxms)</code>.</div>
+        <div class="checklist-item"><input type="checkbox"> 5. Mở Web Blynk: Chữ "Offline" chuyển thành chữ <strong>"Online"</strong> màu xanh lá.</div>
+    </div>
+
+    <!-- 14. DEBUG & XỬ LÝ SỰ CỐ -->
+    <h2 id="debug">14. Debug và Xử lý sự cố</h2>
+    <table class="debug-table">
+        <tr>
+            <th>Hiện tượng lỗi</th>
+            <th>Nguyên nhân cốt lõi</th>
+            <th>Cách khắc phục</th>
+        </tr>
+        <tr>
+            <td>Không thấy cổng COM xuất hiện.</td>
+            <td>Chưa cài Driver, hoặc Cáp USB là loại chỉ sạc (không có lõi data).</td>
+            <td>Đổi cáp USB khác (thử cáp chuột/phím/đt cũ). Tải và cài đặt lại CH340 Driver. Đảm bảo cổng USB trên máy tính không hỏng.</td>
+        </tr>
+        <tr>
+            <td>Báo lỗi màu cam: <code>A fatal esptool.py error occurred: Failed to connect... Timed out</code></td>
+            <td>IDE chọn sai COM port, hoặc mạch kẹt ở trạng thái không cho phép nạp.</td>
+            <td>Kiểm tra lại Menu Tools > Port. Nếu đúng COM mà vẫn lỗi: lúc nhấn Upload, giữ đè nút <code>FLASH</code> trên board cho tới khi hiện % nạp.</td>
+        </tr>
+        <tr>
+            <td>In ra ký tự rác <code>⸮⸮⸮⸮</code> trên Serial Monitor.</td>
+            <td>Tốc độ Baud Rate bị lệch.</td>
+            <td>Code khai báo <code>Serial.begin(115200);</code> thì phải chỉnh menu xổ xuống trong Serial Monitor thành <strong>115200 baud</strong>.</td>
+        </tr>
+        <tr>
+            <td>Serial Monitor báo <code>Connecting to WiFi...</code> mãi không dừng.</td>
+            <td>Tên SSID hoặc Password bị sai. Hoặc mạng WiFi là mạng doanh nghiệp (cần login web).</td>
+            <td>Phát Wifi từ điện thoại cá nhân (Hotspot). Tắt các mật khẩu có ký tự đặc biệt lạ. Check lại có lỡ thêm dấu cách (space) trong chuỗi <code>""</code> không.</td>
+        </tr>
+        <tr>
+            <td>Bấm nút trên App Blynk, App đổi màu nhưng mạch KHÔNG phản hồi đèn.</td>
+            <td>Chân Virtual (V0) trên App không khớp với code <code>BLYNK_WRITE(V0)</code>, hoặc cắm nhầm chân.</td>
+            <td>Kiểm tra lại cấu hình <em>Datastream</em> trên Blynk Web. Đảm bảo Switch Widget gắn vào chân V0 kiểu Integer.</td>
+        </tr>
+    </table>
+
+    <!-- 15. TỰ ĐÁNH GIÁ & MỞ RỘNG -->
+    <h2 id="danh-gia">15. Câu hỏi tự đánh giá & Bài tập mở rộng</h2>
+    <div class="section-card">
+        <h3>Câu hỏi kiểm tra kiến thức:</h3>
+        <ol>
+            <li>Trong IDE, bước "Verify" (Dịch) và "Upload" (Nạp) khác nhau chỗ nào? Nếu Verify thành công thì có chắc chắn Upload thành công không?</li>
+            <li>Tại sao mạch NodeMCU lại có tới 2 con chip đen to (1 chip hình vuông, 1 chip hình chữ nhật)? Chức năng của mỗi con là gì? (Gợi ý: ESP8266 và CH340/CP2102).</li>
+            <li>Nếu đổi mã <code>abs(led_state - 1)</code> thành <code>led_state</code>, điều gì sẽ xảy ra khi bạn bấm ON trên Web?</li>
+        </ol>
+        
+        <h3>Mini Tasks Mở Rộng:</h3>
+        <div class="student-box callout">
+            <span class="callout-title">Task 1: Nháy SOS</span>
+            Thay vì dùng Blynk, hãy viết lại chương trình chớp tắt đèn LED (không dùng WiFi) theo nhịp tín hiệu S.O.S mã Morse (... --- ...). (3 nhịp nhanh, 3 nhịp chậm, 3 nhịp nhanh). Tự suy nghĩ logic dùng <code>delay()</code>.
+        </div>
+        <div class="student-box callout">
+            <span class="callout-title">Task 2: Thêm tính năng phản hồi trên Web</span>
+            Hiện tại hàm <code>BLYNK_WRITE</code> đã có <code>Blynk.virtualWrite(V1, led_state);</code>. Hãy thử lên Blynk Web Dashboard, tạo một <em>LED Widget</em>, gán nó vào chân ảo <strong>V1</strong>. Sau đó bấm công tắc V0 và quan sát sự kỳ diệu. Giải thích luồng dữ liệu lúc này.
+        </div>
+    </div>
+
+    <!-- 16. MENTORING CHO GIẢNG VIÊN -->
+    <h2 id="mentor">16. Ghi chú Mentoring dành riêng cho Giảng viên / Trợ giảng</h2>
+    <div class="mentor-box callout">
+        <span class="callout-title">Kịch bản điều phối (Dự kiến 3-4 giờ)</span>
+        <ul>
+            <li><strong>Mở đầu (15 phút):</strong> Cầm board NodeMCU lên, giải thích vật lý. Chỉ rõ cho sinh viên đâu là chip WiFi (não), đâu là chip USB to TTL (miệng). Nhấn mạnh: Cắm cáp dỏm là trượt môn!</li>
+            <li><strong>Bước kẹt nhất (Driver):</strong> Giảng viên phải trực tiếp đi từng máy kiểm tra Device Manager. Bắt sinh viên tự đọc tên COM port. Máy Mac/Linux sẽ hiển thị tên /dev/ttyUSB0 hoặc /dev/cu.usbserial.</li>
+            <li><strong>Nghiêm cấm "Bypass" tư duy:</strong> Khi sinh viên reo lên "Thầy ơi em làm đèn chớp được qua Web rồi", hãy bắt họ: "Đổi code sao cho bấm ON đèn lại tắt đi". Việc này kiểm tra ngay lập tức các em có hiểu hàm <code>BLYNK_WRITE</code> hay không.</li>
+            <li><strong>Chốt cuối giờ:</strong> Yêu cầu tất cả sinh viên xóa trắng cấu hình WiFi, nạp lại chương trình Blink cơ bản ban đầu (chớp 1s) trước khi cất mạch. Tạo thói quen dọn dẹp bộ nhớ/trạng thái dự án. Nhắc các em: <em>"Blynk chỉ là đồ chơi giúp các em thấy hứng thú. Bài học thật sự là quá trình nạp code thành công."</em></li>
+        </ul>
+    </div>
+
+    <hr style="margin-top:40px; border-top: 1px solid #ccc;">
+
+    <div class="note-box callout">
+        <span class="callout-title">Ghi chú Biên tập (Gửi tác giả chuỗi Lab)</span>
+        <p><strong>Đánh giá Lab gốc (Lab_1.pdf):</strong></p>
+        <p>- <strong>Điểm mạnh:</strong> Có hướng dẫn khá chi tiết bằng hình ảnh về cách cài driver, add board package.<br>
+        - <strong>Điểm yếu chết người:</strong> Cung cấp đoạn code <code>digitalWrite(LED_BUILTIN, abs(led_state-1));</code> mà không giải thích <em>tại sao phải dùng hàm abs()</em>. Điều này tạo thói quen học vẹt. Mạch ESP có LED tích hợp đấu <strong>Active Low</strong>, tác giả dùng trick toán học để đảo ngược logic (1 thành 0, 0 thành 1) cho khớp với nút nhấn trên app. Việc này phải được giải thích cực kỳ rõ ràng, nếu không sinh viên sẽ nghĩ cứ dùng LED là phải có hàm <code>abs()</code>.<br>
+        - <strong>Đề xuất:</strong> Ở Lab 2 sắp tới, khi gắn LED vật lý bên ngoài (thường đấu Active High), bắt buộc phải nhắc lại điểm khác biệt này để sinh viên so sánh và vỡ lẽ.</p>
+    </div>
+
+    <p style="text-align:center; color: #888; font-size: 0.9em; margin-top: 30px;">
+        <em>Tài liệu được chuẩn hóa và thiết kế theo phương pháp Mentor-Guided. Hoàn thành Lab 1 là vé thông hành bắt buộc để tiến vào Lab 2: Nền tảng Hardware cơ bản.</em>
+    </p>
+
+</div>
+
+</body>
+</html>
