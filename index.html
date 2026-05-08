@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab 1: Khởi tạo Pipeline Phần cứng & Kết nối Đám mây Cơ bản (Blynk)</title>
+    <title>Lab 1: Pipeline Cốt Lõi - Từ Nhận Diện Board Đến Đám Mây Đầu Tiên</title>
     <style>
         :root {
             --primary: #1e3d59;
@@ -25,8 +25,6 @@
             --danger-border: #f44336;
             --keyboard-bg: #eeeeee;
             --keyboard-border: #cccccc;
-            --code-bg: #282c34;
-            --placeholder-color: #ff5252;
         }
 
         body {
@@ -57,7 +55,6 @@
             border-bottom: 2px solid var(--primary);
             padding-bottom: 10px;
             margin-top: 0;
-            text-align: center;
         }
 
         h2 {
@@ -65,19 +62,6 @@
             border-bottom: 1px solid var(--border);
             padding-bottom: 5px;
             margin-top: 40px;
-        }
-
-        .copyright-banner {
-            background-color: var(--primary);
-            color: #fff;
-            text-align: center;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 0.95em;
-            margin-bottom: 30px;
-            font-weight: 500;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .meta-grid {
@@ -155,14 +139,13 @@
         }
 
         pre {
-            background: var(--code-bg);
-            color: #abb2bf;
+            background: #2d2d2d;
+            color: #ccc;
             padding: 15px;
             border-radius: 6px;
             overflow-x: auto;
             font-family: 'Consolas', 'Courier New', monospace;
-            font-size: 0.95em;
-            line-height: 1.4;
+            font-size: 0.9em;
         }
 
         code {
@@ -172,21 +155,7 @@
             padding: 2px 5px;
             border-radius: 3px;
         }
-
-        pre code {
-            background: none;
-            color: inherit;
-            padding: 0;
-        }
-
-        .placeholder {
-            color: var(--placeholder-color);
-            font-weight: bold;
-            background-color: rgba(255, 82, 82, 0.1);
-            padding: 2px 4px;
-            border-radius: 3px;
-        }
-
+        
         kbd {
             background-color: var(--keyboard-bg);
             border: 1px solid var(--keyboard-border);
@@ -202,6 +171,15 @@
             white-space: nowrap;
         }
 
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul, ol { padding-left: 25px; }
+        li { margin-bottom: 8px; }
+
         .toc {
             background: #f8f9fa;
             border: 1px solid var(--border);
@@ -211,21 +189,20 @@
         }
         .toc ul { list-style-type: none; padding-left: 0; }
         .toc li { margin-bottom: 5px; }
-        .toc a { color: var(--primary); text-decoration: none; font-weight: 500;}
-        .toc a:hover { text-decoration: underline; color: var(--secondary);}
+        .toc a { color: var(--primary); text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
 
         .step-number {
             display: inline-block;
             background: var(--primary);
             color: white;
-            width: 28px;
-            height: 28px;
+            width: 24px;
+            height: 24px;
             text-align: center;
             border-radius: 50%;
-            line-height: 28px;
+            line-height: 24px;
             margin-right: 10px;
             font-weight: bold;
-            font-size: 0.9em;
         }
 
         .checklist-item {
@@ -239,23 +216,18 @@
             transform: scale(1.2);
         }
         
-        .hl-yellow { background-color: rgba(255, 235, 59, 0.3); padding: 2px; border-radius: 2px;}
+        .hl-yellow { background-color: rgba(255, 235, 59, 0.3); padding: 2px; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <!-- BẢN QUYỀN -->
-    <div class="copyright-banner">
-        Bản quyền tác giả © ThS. Đinh Văn Nam, Khoa Điện-Điện tử, Trường Kỹ Thuật Phenikaa, Đại học Phenikaa.
-    </div>
-
     <!-- 1. HEADER TÀI LIỆU -->
     <h1>TÀI LIỆU HƯỚNG DẪN THỰC HÀNH MENTOR-GUIDED</h1>
     <div class="meta-grid">
         <div class="meta-item">
             <strong>Tên bài Lab</strong>
-            Lab 1: Khởi tạo Pipeline Phần cứng & Kết nối Đám mây Cơ bản
+            Lab 1: Pipeline Cốt Lõi - Từ Nhận Diện Board Đến Đám Mây Đầu Tiên
         </div>
         <div class="meta-item">
             <strong>Chuỗi học phần</strong>
@@ -263,7 +235,7 @@
         </div>
         <div class="meta-item">
             <strong>Nhóm kỹ năng chính</strong>
-            Driver/COM Port, IDE Toolchain, Active Low Logic, Virtual Pins
+            Hardware Recognition, UART/COM Port, IDE Build Process, Event-driven Logic
         </div>
         <div class="meta-item">
             <strong>Mức độ / Vị trí</strong>
@@ -278,72 +250,67 @@
             <li><a href="#tong-quan">2. Tổng quan Lab</a></li>
             <li><a href="#ban-chat">3. Bản chất Học thuật: Triết lý "Đường Ống" (Pipeline)</a></li>
             <li><a href="#muc-tieu">4. Mục tiêu giảng dạy / học tập</a></li>
-            <li><a href="#kien-thuc">5. Kiến thức nền (COM Port, Active Low, Virtual Pin)</a></li>
+            <li><a href="#kien-thuc">5. Kiến thức nền (COM Port & Logic Mức thấp)</a></li>
             <li><a href="#chuan-bi">6. Chuẩn bị trước giờ Lab</a></li>
-            <li><a href="#phan-tich-ht">7. Phân tích Hệ thống & Luồng Dữ liệu</a></li>
-            <li><a href="#ket-noi">8. Phân tích Cấu hình / Kết nối</a></li>
-            <li><a href="#tham-so">9. Các tham số Cần Cá nhân hóa</a></li>
-            <li><a href="#quy-trinh">10. Quy trình Thực hành Từng bước</a></li>
-            <li><a href="#hoi-dap">11. ⚠️ BẮT BUỘC: VƯỢT ẢI CÂU HỎI TRƯỚC KHI XEM CODE</a></li>
-            <li><a href="#phan-tich-code">12. Phân tích Mã nguồn Chuẩn học thuật</a></li>
-            <li><a href="#canh-bao-code">13. CHỐNG HỌC VẸT: Bẫy Copy Mù Quáng</a></li>
-            <li><a href="#checklist-truoc">14. Checklist Trước khi Upload / Chạy</a></li>
-            <li><a href="#checklist-sau">15. Checklist Sau khi Chạy</a></li>
-            <li><a href="#debug">16. Debug và Xử lý sự cố Tiền trạm</a></li>
-            <li><a href="#danh-gia">17. Câu hỏi Tự đánh giá</a></li>
-            <li><a href="#mo-rong">18. Bài tập Mở rộng / Mini Task</a></li>
-            <li><a href="#mentor">19. Gợi ý Mentoring cho Giảng viên</a></li>
-            <li><a href="#ket-luan">20. Kết luận</a></li>
-            <li><a href="#ghi-chu">21. Ghi chú Biên tập cho Giảng viên</a></li>
+            <li><a href="#phan-tich-ht">7. Phân tích Kiến trúc Hệ thống & Luồng Dữ liệu</a></li>
+            <li><a href="#tham-so">8. Các tham số Định danh Cần Cá nhân hóa</a></li>
+            <li><a href="#quy-trinh">9. Quy trình Thực hành Từng bước</a></li>
+            <li><a href="#hoi-dap">10. ⚠️ BẮT BUỘC: VƯỢT ẢI CÂU HỎI TRƯỚC KHI CODE</a></li>
+            <li><a href="#canh-bao-code">11. CHỐNG HỌC VẸT: Bẫy Lỗi Tư duy & Copy Mù Quáng</a></li>
+            <li><a href="#phan-tich-code">12. Phân tích Mã nguồn Chuẩn Học thuật</a></li>
+            <li><a href="#checklist">13. Checklist Nghiệm thu Hệ thống</a></li>
+            <li><a href="#debug">14. Debug và Xử lý sự cố Tiền trạm</a></li>
+            <li><a href="#danh-gia">15. Tự đánh giá & Mini Task Mở rộng</a></li>
+            <li><a href="#mentor">16. Ghi chú Mentoring cho Giảng viên</a></li>
         </ul>
     </div>
 
     <!-- 2. TỔNG QUAN LAB -->
     <h2 id="tong-quan">2. Tổng quan Lab</h2>
     <div class="section-card">
-        <p><strong>Chủ đề kỹ thuật chính:</strong> Nhận diện phần cứng NodeMCU ESP8266, xử lý Driver giao tiếp (CH340/CP210x), quản trị cổng COM, cấu hình chuỗi công cụ (Toolchain) Arduino IDE, nạp firmware cơ bản (Blink) và thực hiện kết nối nhanh IoT Đám mây qua nền tảng Blynk.</p>
+        <p><strong>Tên chuẩn hóa:</strong> Thiết lập Đường truyền Nạp chương trình, Kiểm tra Sức khỏe Phần cứng và Khởi tạo Cổng kết nối IoT Đám mây.</p>
+        <p><strong>Chủ đề kỹ thuật chính:</strong> Giao tiếp USB-to-UART (Chip CH340/CP210x), Quản trị Cổng COM, Tích hợp Kiến trúc ESP8266 vào Arduino IDE, Thuật toán Điều khiển Chân GPIO (Blink), và Giao thức Mạng với nền tảng Blynk Cloud.</p>
         <p><strong>Vị trí trong hệ thống:</strong> <strong>Tầng 1 (Lớp Nền tảng Vật lý & Môi trường Biên dịch)</strong>.</p>
         <ul>
-            <li><strong>Liên hệ Lab trước:</strong> Đây là trạm khởi thủy, không yêu cầu sinh viên có kiến thức điện tử phức tạp từ trước. Tuy nhiên, nó là bài kiểm tra cực kỳ quan trọng về độ nhạy bén khắc phục sự cố (Troubleshooting) trên máy tính.</li>
-            <li><strong>Chuẩn bị cho Lab sau:</strong> Lab này đổ bê tông cho một <strong>Đường ống dẫn dữ liệu (Data Pipeline)</strong> sống còn. Nếu Máy tính không nhận diện được Bo mạch ở Lab 1, sinh viên sẽ bị tê liệt hoàn toàn ở cả 7 Lab tiếp theo. Phần kết nối Blynk ở đây đóng vai trò "Quick Win" để tạo cảm hứng và chuẩn bị tâm thế cho việc truyền dữ liệu cảm biến ở Lab 3.</li>
+            <li><strong>Tính kế thừa:</strong> Đây là trạm khởi thủy. Không yêu cầu kiến thức điện tử chuyên sâu từ trước, nhưng đòi hỏi tư duy khắc phục sự cố (Troubleshooting) logic trên máy tính.</li>
+            <li><strong>Chuẩn bị cho tương lai:</strong> Lab này đổ bê tông cho một <strong>Đường ống dẫn dữ liệu (Pipeline)</strong> sống còn. Nếu Máy tính không nhận diện được Mạch và nạp code thất bại ở Lab 1, bạn sẽ bị tê liệt hoàn toàn ở cả 7 Lab tiếp theo. Phần kết nối Đám mây (Blynk) đóng vai trò "Quick Win" (Chiến thắng khích lệ) để bạn nắm bắt ngay quyền lực của Internet of Things.</li>
         </ul>
     </div>
 
     <!-- 3. BẢN CHẤT CỦA BÀI LAB -->
     <h2 id="ban-chat">3. Bản chất Học thuật: Triết lý "Đường Ống" (Pipeline)</h2>
     <div class="note-box callout">
-        <span class="callout-title">Tại sao Lab 1 lại mang tính "Sinh Tử"?</span>
-        <p>Bài Lab này <strong>KHÔNG PHẢI</strong> chỉ để làm sáng một cái bóng đèn hay gạt một cái nút trên màn hình điện thoại. Trọng tâm học thuật thực sự của Kỹ sư là <strong>Xây dựng và Kiểm chứng tính Thông suốt của Pipeline</strong> đi từ Máy tính -> Đám mây -> Thiết bị vật lý:</p>
+        <span class="callout-title">Sự Giao thoa giữa Thế giới Số (Bits) và Thế giới Vật lý (Volts)</span>
+        <p>Sinh viên thường vội vàng muốn gạt công tắc trên Điện thoại để thấy đèn trên Mạch sáng lên. Nhưng đó chỉ là phần ngọn. Trọng tâm học thuật thực sự của Lab 1 là <strong>Kiểm chứng tính Thông suốt của Pipeline</strong> qua 3 cấp độ:</p>
         <ol>
-            <li><strong>Đường ống Biên dịch & Truyền tải (Cross-Compilation):</strong> Chip ESP8266 không thể hiểu ngôn ngữ C++. Máy tính (thông qua Arduino IDE) phải biên dịch (Compile) C++ thành mã máy nhị phân. Các mã 0/1 này phải chui qua Cáp USB, đập vào chip chuyển đổi <code>CH340</code> trên board để biến thành xung điện áp, rồi mới được ghi vào bộ nhớ Flash. <em>Nếu cáp USB của bạn bị đứt lõi Data (loại cáp sạc dỏm), quy trình này sụp đổ ngay vạch xuất phát.</em></li>
-            <li><strong>Phương pháp Pulse Check (Bắt mạch hệ thống):</strong> Tại sao mọi khóa học Nhúng trên thế giới đều bắt đầu bằng việc nạp code Blink LED? Đó là phương pháp <em>Kiểm tra Nhịp tim</em> của thiết bị. Code Blink nạp thành công chứng tỏ: Xung nhịp (Clock) dao động đúng, bộ nhớ Flash không hỏng, và mạch không bị chạm chập.</li>
-            <li><strong>Ảo hóa phần cứng (Hardware Virtualization):</strong> Lần đầu tiên bạn được tiếp xúc với "Chân Ảo" (Virtual Pin). Đây là một khái niệm phần mềm cốt lõi để bóc tách giao diện người dùng (Mobile App) khỏi cấu trúc chân phần cứng thực tế (GPIO).</li>
+            <li><strong>Pipeline Biên dịch & Truyền tải (Lớp Vật lý):</strong> Chip vi điều khiển ESP8266 hoàn toàn mù tịt về ngôn ngữ C++ mà bạn gõ. Phần mềm Arduino IDE phải làm nhiệm vụ Biên dịch (Compile) đoạn C++ đó thành Mã máy nhị phân (Binary Hex). Các dòng mã 0101 này chui qua Cáp USB, đập vào chip <code>CH340</code> (kẻ phiên dịch) để chuyển sang xung điện áp UART, rồi mới được ghi vĩnh viễn vào bộ nhớ Flash. <em>(Nếu cáp USB đứt lõi Data, quá trình này sụp đổ tức tưởi).</em></li>
+            <li><strong>Pulse Check - Bắt mạch Hệ thống (Thuật toán Blink):</strong> Tại sao mọi giáo trình Nhúng đều bắt đầu bằng bài chớp/tắt đèn LED? Nó là phương pháp <em>Kiểm tra Nhịp tim</em> của thiết bị. Đèn chớp đúng chu kỳ 1 giây chứng tỏ: Khối dao động thạch anh (Clock) chạy đúng tần số, Bộ đếm thời gian (Timer) hoạt động, và Bộ nhớ Flash không bị hỏng ô nhớ (Bad Blocks).</li>
+            <li><strong>Mở Cổng Không Gian (Network Handshake):</strong> Khối mã Blynk Quickstart không đơn thuần là làm sáng đèn. Nó ép module Radio WiFi của ESP8266 phải thực hiện cú Bắt tay (Handshake) với Router nhà bạn, xin cấp phát địa chỉ IP (DHCP), và thiết lập một đường ống Socket TCP/IP đâm xuyên qua Đại dương tới Máy chủ Đám mây.</li>
         </ol>
-        <p><em>Nếu làm theo kiểu máy móc: Sinh viên sẽ cắm cáp, copy code, bấm Upload, thấy lỗi đỏ màn hình, rồi hoang mang tột độ không biết nguyên nhân do Cáp hỏng, do Driver PC chưa cài, hay do sai Cổng COM.</em></p>
     </div>
 
     <!-- 4. MỤC TIÊU GIẢNG DẠY / HỌC TẬP -->
-    <h2 id="muc-tieu">4. Mục tiêu học tập</h2>
+    <h2 id="muc-tieu">4. Mục tiêu giảng dạy / học tập</h2>
     <div class="section-card">
-        <p>Kết thúc Lab 1, sinh viên phải chứng minh được các năng lực cụ thể sau:</p>
+        <p>Sau khi hoàn thành Lab 1, sinh viên phải <strong>CHỨNG MINH ĐƯỢC</strong> các năng lực:</p>
         <ol>
-            <li><strong>Cài đặt & Xử lý:</strong> Tự phân tích, cài đặt thành công Driver CH340/CP210x và xác định chính xác số Cổng COM trong Device Manager của hệ điều hành.</li>
-            <li><strong>Cấu hình IDE:</strong> Tích hợp trơn tru Board Package ESP8266 vào Arduino IDE thông qua JSON Manager URL.</li>
-            <li><strong>Vận hành Pipeline:</strong> Biên dịch và nạp thành công mã nguồn xuống vi điều khiển mà không gặp lỗi Timeout chờ Packet Header.</li>
-            <li><strong>Giải mã Nghịch lý:</strong> Thấu hiểu và giải thích rành mạch được nguyên lý điện tử <code>Active Low</code> của đèn LED tích hợp trên board.</li>
-            <li><strong>Đám mây hóa:</strong> Khởi tạo thành công Template/Device trên Web Blynk Console và trích xuất được mã Auth Token hợp lệ.</li>
+            <li><strong>Nhận diện và Xử lý</strong> được tình trạng thiếu/xung đột Driver USB-to-UART trên hệ điều hành (Windows/macOS).</li>
+            <li><strong>Tích hợp và Khai báo</strong> thành công lõi kiến trúc phần cứng <code>esp8266</code> vào Arduino IDE thông qua JSON Board Manager URL.</li>
+            <li><strong>Vận hành Toàn trình Pipeline:</strong> Thực thi quá trình Biên dịch (Verify) và Nạp (Upload) thành công một Firmware độc lập xuống vi điều khiển.</li>
+            <li><strong>Giải mã Nghịch lý Logic:</strong> Phân tích và thấu hiểu nguyên lý Điều khiển Mức Thấp (Active Low) của chân GPIO thực tế so với Logic Mức Cao (Active High) trên lý thuyết.</li>
+            <li><strong>Định tuyến Đám mây:</strong> Khởi tạo thiết bị và trích xuất chuẩn xác chuỗi Khóa xác thực (Auth Token) từ Bảng điều khiển (Console) của hệ thống BaaS (Blynk).</li>
         </ol>
     </div>
 
     <!-- 5. KIẾN THỨC NỀN SINH VIÊN CẦN CÓ -->
-    <h2 id="kien-thuc">5. Kiến thức nền cần trang bị</h2>
+    <h2 id="kien-thuc">5. Kiến thức nền sinh viên cần thấu hiểu</h2>
     <div class="section-card">
         <ul>
-            <li><strong>COM Port (Communication Port):</strong> Lõi máy tính và mạch vi điều khiển giao tiếp với nhau qua chuẩn Nối tiếp (Serial). Trình điều khiển (Driver) trên PC sẽ tạo ra một cổng ảo (Vd: <code>COM3</code> trên Windows, <code>/dev/cu.usbserial</code> trên Mac) để phần mềm IDE biết đường ném code nhị phân vào đó. Chọn sai COM Port đồng nghĩa với việc bạn đang ném code ra ngoài cửa sổ.</li>
-            <li><strong>Sự tàn nhẫn của Active Low (Logic Nghịch):</strong> Đèn LED nhỏ màu xanh dương tích hợp sẵn trên NodeMCU (chân <code>LED_BUILTIN</code>, tương đương GPIO2/D4) được nhà sản xuất nối sẵn cực Dương (+) của nó vào nguồn điện 3.3V. 
-                <br>👉 Để đèn <strong>SÁNG</strong>, chân D4 phải đóng vai trò cực Âm (kéo dòng điện về), tức là MCU phải xuất ra mức <code>LOW (0V)</code>. 
-                <br>👉 Để đèn <strong>TẮT</strong>, chân D4 phải xuất mức <code>HIGH (3.3V)</code> để triệt tiêu sự chênh lệch điện áp (3.3V gặp 3.3V = 0 dòng điện). <em>Nhớ kỹ quy tắc vật lý này: Viết code LOW thì đèn Sáng! Nó ngược 180 độ so với tư duy thông thường.</em></li>
-            <li><strong>Virtual Pin (Chân Ảo - V0, V1...):</strong> Nó KHÔNG PHẢI là một cái chân sắt vật lý (như D4, D5) chìa ra ngoài mạch để bạn cắm dây. Nó là một <em>địa chỉ bộ nhớ trung gian nằm trên Máy chủ Đám mây (Cloud)</em>. App điện thoại đẩy số "1" vào kênh V0, Vi điều khiển tải số "1" từ kênh V0 đó về, và dùng phần mềm C++ để quyết định xem có nên bật tắt cái chân sắt D4 hay không.</li>
+            <li><strong>Cổng Giao tiếp Ảo (COM Port):</strong> Cổng USB máy tính truyền tín hiệu rất nhanh và theo gói. Vi điều khiển lại thích giao tiếp chậm rãi, nối tiếp từng bit một (chuẩn UART RX/TX). Khối chip đen nhỏ (CH340/CP2102) nằm gần cổng cắm USB trên board làm nhiệm vụ Phiên dịch. Khi cắm cáp, Hệ điều hành PC sẽ cấp cho con chip này một địa chỉ ảo (Ví dụ: <code>COM5</code> hoặc <code>/dev/ttyUSB0</code>). Nếu bạn chọn sai tên Cổng COM này trong IDE, phần mềm sẽ ném mã code của bạn vào "hư không".</li>
+            <li><strong>Sự tàn nhẫn của Active Low (Logic Nghịch):</strong> Đây là cú sốc nhận thức đầu đời của dân Nhúng. Đèn LED màu xanh dương tích hợp sẵn trên mạch NodeMCU (tên biến là <code>LED_BUILTIN</code>, kết nối vật lý với chân GPIO2) được nhà sản xuất đấu nối cực Dương (+) trực tiếp vào Nguồn 3.3V. 
+                <br>👉 Để đèn <strong>SÁNG</strong>, cực còn lại (chân GPIO2) phải hút dòng điện về, tức là nó phải mang điện áp <code>0V (Mức LOW)</code>. 
+                <br>👉 Để đèn <strong>TẮT</strong>, chân GPIO2 phải xuất ra <code>3.3V (Mức HIGH)</code> để triệt tiêu sự chênh lệch điện áp. <br><em>Luật thép: Nhập LOW đèn Sáng, nhập HIGH đèn Tắt. Nó ngược 180 độ so với suy nghĩ thông thường!</em></li>
+            <li><strong>Kiến trúc Lập trình Hướng Sự Kiện (Event-driven):</strong> Khác với Code C/C++ tuyến tính chạy từ trên xuống dưới. Trong hệ sinh thái IoT, các hàm (như <code>BLYNK_WRITE</code>) sẽ nằm im lìm. Nó chỉ "bừng tỉnh" và thi hành lệnh khi bị kích hoạt bởi một <em>Sự kiện mạng</em> (Ví dụ: Có gói tin từ điện thoại bay tới).</li>
         </ul>
     </div>
 
@@ -352,362 +319,305 @@
     <table>
         <tr>
             <th>Hạng mục</th>
-            <th>Yêu cầu chi tiết</th>
+            <th>Chi tiết yêu cầu & Cảnh báo Bảo mật</th>
         </tr>
         <tr>
-            <td><strong>Phần cứng</strong></td>
-            <td>- Board NodeMCU ESP8266 (Phiên bản Lolin V3 dùng chip CH340 hoặc Amica dùng CP2102).<br>- <strong>Cáp MicroUSB TRUYỀN DỮ LIỆU (Data Cable):</strong> <span class="hl-yellow">Khuyến cáo sinh tử: Cáp sạc pin của cục sạc dự phòng, quạt mini 90% bị nhà sản xuất cắt bỏ lõi truyền Data D+/D- để tiết kiệm đồng. Cắm cáp dỏm vào, mạch vẫn lên nguồn sáng đèn rực rỡ nhưng Máy tính sẽ bị "điếc", không kêu tiếng Ting và không bao giờ hiện Cổng COM!</span></td>
+            <td><strong>Phần cứng Chuyên dụng</strong></td>
+            <td>- 1 x Board Vi điều khiển NodeMCU ESP8266 (Bản CH340 hoặc CP2102).<br>- 1 x Cáp MicroUSB. <strong><span class="hl-yellow">CẢNH BÁO TỬ THẦN:</span> Sợi cáp bắt buộc phải có lõi Truyền Dữ Liệu (Data Sync).</strong> Tuyệt đối không dùng cáp sạc tai nghe/quạt mini (loại này bị nhà sản xuất cắt bỏ 2 lõi Data bên trong để tiết kiệm đồng). Cắm cáp dỏm, đèn board vẫn sáng rực nhưng PC sẽ KHÔNG kêu tiếng "Ting" và không hiện Cổng COM.</td>
         </tr>
         <tr>
-            <td><strong>Phần mềm / IDE</strong></td>
-            <td>- Arduino IDE (Nên dùng bản 1.8.x ổn định hoặc 2.x).<br>- Đã cấu hình Link Board Manager: <code>http://arduino.esp8266.com/stable/package_esp8266com_index.json</code> trong thẻ File > Preferences.</td>
+            <td><strong>Môi trường Phần mềm (IDE)</strong></td>
+            <td>Đã cài đặt sẵn Arduino IDE. Truy cập <em>File > Preferences</em>, dán chính xác đường link sau vào ô <em>Additional Boards Manager URLs</em> để tải cấu trúc Lõi (Core) của chip ESP:<br><code>http://arduino.esp8266.com/stable/package_esp8266com_index.json</code></td>
         </tr>
         <tr>
-            <td><strong>Thư viện Mạng</strong></td>
-            <td>Cài đặt thư viện có tên chính xác: <code>Blynk</code> (Tác giả: <strong>Volodymyr Shymanskyy</strong>) thông qua công cụ <em>Library Manager</em>.</td>
-        </tr>
-        <tr>
-            <td><strong>Tài khoản Cloud</strong></td>
-            <td>Đăng ký tài khoản miễn phí tại <code>blynk.cloud</code> trên trình duyệt PC và tải ứng dụng <strong>Blynk IoT</strong> trên điện thoại thông minh.</td>
-        </tr>
-        <tr>
-            <td><strong>Mạng (Network)</strong></td>
-            <td>Bắt buộc có mạng WiFi dải tần <strong>2.4GHz</strong>. (Chip ESP8266 bị "mù" hoàn toàn, không bắt được sóng 5GHz). Khuyên dùng điện thoại cá nhân tự phát điểm phát sóng (Mobile Hotspot) để tránh bị tường lửa bảo mật mạng của nhà trường chặn kết nối IoT.</td>
+            <td><strong>Thư viện Đám mây</strong></td>
+            <td>Vào <em>Sketch > Include Library > Manage Libraries</em>, tìm từ khóa <code>Blynk</code> và cài đặt thư viện chính thức do <strong>Volodymyr Shymanskyy</strong> phát triển.</td>
         </tr>
     </table>
 
     <!-- 7. PHÂN TÍCH HỆ THỐNG -->
-    <h2 id="phan-tich-ht">7. Phân tích Hệ thống & Luồng Dữ liệu</h2>
+    <h2 id="phan-tich-ht">7. Phân tích Kiến trúc Hệ thống & Luồng Dữ liệu</h2>
     <div class="section-card">
-        <p>Ở bài Lab này, chúng ta có 2 luồng xử lý (Pipelines) hoàn toàn tách biệt. Kỹ sư PHẢI nắm rõ tín hiệu đang chạy ở luồng nào.</p>
+        <p>Để hệ thống chạy, bạn đang vận hành đồng thời 2 Luồng ống dẫn (Pipelines) khác nhau:</p>
         
-        <h4>Luồng 1: Tuyến cáp nạp Firmware (Vận hành Offline bằng dây cứng)</h4>
+        <h4>Luồng 1: Tuyến cáp nạp Firmware (Vận hành Offline)</h4>
         <pre>
-[Code C++ trên màn hình IDE] --(Compiler dịch thành mã nhị phân .bin)--> [COM Port PC]
-      |--(Chui qua lõi Data của Cáp USB)--> [Chip CH340 phiên dịch] --> [Ghi đè vào Flash Memory ESP8266]
+[Code C++ trên Màn hình IDE] --(Compiler dịch thành mã nhị phân .bin)--> [Cổng COM PC] 
+      |--(Truyền qua cáp USB)--> [Chip CH340] --(Điều chế sóng UART)--> [Flash Memory của ESP8266]
         </pre>
         
-        <h4>Luồng 2: Điều khiển thiết bị (Vận hành Online qua sóng WiFi)</h4>
+        <h4>Luồng 2: Điều khiển Thiết bị từ xa (Vận hành Online)</h4>
         <pre>
-[Bạn gạt Nút ảo Switch trên App] --(HTTP/TCP)--> [Blynk Cloud Server] --(WiFi)--> [Router nhà bạn] --> [Ăng-ten ESP8266]
-      |--(Lõi HĐH kích hoạt Hàm Ngắt BLYNK_WRITE(V0))--> [Đảo logic Active Low] --> [Xuất điện áp 0V/3.3V bật đèn LED]
+[Ngón tay chạm Nút V0 trên App] --(Bọc thành gói tin API)--> [Cụm Máy chủ Blynk toàn cầu] 
+      |--(Chui qua Modem WiFi nhà bạn)--> [Ăng-ten ESP8266] 
+      |--(Hệ điều hành ngầm kích hoạt hàm BLYNK_WRITE)--> [Xử lý Logic Đảo ngược -> Đẩy điện áp ra chân LED]
         </pre>
     </div>
 
-    <!-- 8. PHÂN TÍCH SƠ ĐỒ KẾT NỐI -->
-    <h2 id="ket-noi">8. Phân tích Cấu hình / Kết nối (Hardware)</h2>
-    <div class="mentor-box callout">
-        <span class="callout-title">Chưa cần cắm dây Breadboard ở Lab 1</span>
-        <p>Lab 1 không yêu cầu sinh viên đi dây phức tạp bên ngoài. Chúng ta thao tác trực tiếp với cụm linh kiện hàn chết trên board (On-board):</p>
-        <ul>
-            <li><strong>Đèn LED mục tiêu:</strong> Đèn LED màu xanh dương nhỏ xíu nằm sát module WiFi ESP8266 (cái module bọc thiếc vuông vắn). Tên biến mặc định trong ngôn ngữ thư viện Arduino là <code>LED_BUILTIN</code>.</li>
-            <li><strong>Sự thật về GPIO:</strong> Biến <code>LED_BUILTIN</code> thực chất được nhà sản xuất quy định đấu dây đồng ngầm bên trong mạch nối thẳng vào chân <strong>GPIO2 (tức là lỗ cắm mang ký hiệu D4)</strong>. Trong code C++, bạn gọi <code>LED_BUILTIN</code> hay gọi số <code>2</code> thì vi điều khiển đều hiểu như nhau.</li>
-        </ul>
-    </div>
-
-    <!-- 9. CÁC THAM SỐ CẦN CÁ NHÂN HÓA -->
-    <h2 id="tham-so">9. Các tham số cần Cấu hình Cá nhân hóa</h2>
+    <!-- 8. THAM SỐ CÁ NHÂN HÓA -->
+    <h2 id="tham-so">8. Các tham số Định danh Cần Cá nhân hóa (BẮT BUỘC)</h2>
     <div class="danger-box callout">
-        <span class="callout-title">Lỗi ngớ ngẩn nhất: Sợ chạm vào Code!</span>
-        <p>Board mạch của bạn bị "mù", nó không tự biết pass wifi nhà bạn là gì. Nếu bạn chép y nguyên mã nguồn của người bạn ngồi kế bên mà không sửa 3 dòng định danh dưới đây, mạch của bạn lên mạng sẽ "điều khiển giùm" bóng đèn của người bạn kia.</p>
+        <span class="callout-title">Lỗi ngớ ngẩn nhất: Sợ sửa Code!</span>
+        <p>Board mạch của bạn bị mù. Nó không tự đọc được Pass WiFi dán trên tường, và nó cũng không biết nó thuộc quyền sở hữu của ai. Chép y nguyên mã nguồn của sách mà quên sửa 3 thông số này, bạn sẽ mãi kẹt lại ở vạch xuất phát.</p>
     </div>
     <table>
         <tr>
-            <th>Tên tham số C++</th>
-            <th>Ý nghĩa & Nơi lấy dữ liệu</th>
-            <th>Sai thì gặp lỗi gì?</th>
+            <th>Biến số trong C++</th>
+            <th>Nguồn trích xuất Dữ liệu</th>
+            <th>Bắt bệnh nếu khai báo sai</th>
         </tr>
         <tr>
-            <td><code>BLYNK_TEMPLATE_ID</code><br><code>BLYNK_AUTH_TOKEN</code></td>
-            <td>Mã số định danh "Căn cước công dân" của thiết bị trên Đám mây. Trích xuất ở tab <strong>Device Info</strong> trên web Console Blynk.</td>
-            <td>Mạch kết nối WiFi thành công, bắt tay Server nhưng báo dòng chữ đỏ <code>Invalid Auth Token</code> trên màn hình Serial Monitor. Mạch bị Server đá văng từ chối phục vụ.</td>
+            <td><code>WIFI_SSID</code> <br> <code>WIFI_PASS</code></td>
+            <td>Gõ chính xác Tên và Mật khẩu WiFi tại khu vực bạn ngồi. <br><em>Lưu ý Kỹ sư: Chip ESP8266 mù hoàn toàn với sóng WiFi 5GHz và các mạng WiFi đòi chuyển trang đăng nhập Web (Captive Portal). Khuyến nghị tự mở điện thoại phát Mobile Hotspot (4G).</em></td>
+            <td>Board không chớp, Serial Monitor in ra bãi rác <code>Connecting to WiFi...</code> chạy vô tận ngàn thu. App báo thiết bị Offline.</td>
         </tr>
         <tr>
-            <td><code>ssid</code></td>
-            <td>Tên mạng WiFi (Ví dụ: <code>"Wifi_Phong_Tro"</code>).</td>
-            <td>Mạch treo vĩnh viễn ở dòng trạng thái <code>Connecting to WiFi...</code> trong Serial Monitor.</td>
-        </tr>
-        <tr>
-            <td><code>pass</code></td>
-            <td>Mật khẩu WiFi thực tế của bạn.</td>
-            <td>Mạch tìm thấy sóng nhưng bị chặn, tiếp tục treo ở <code>Connecting...</code>. <br><em>Lưu ý: Để lọt một Dấu cách thừa (space) trong cặp ngoặc kép là lỗi sai kinh điển nhất.</em></td>
+            <td><code>BLYNK_AUTH_TOKEN</code></td>
+            <td>Truy cập <code>blynk.cloud</code>, khởi tạo Template và cấp phát 1 New Device. Dải chữ và số ngẫu nhiên nằm ở góc màn hình Device Info chính là Chìa khóa.</td>
+            <td>Nối được WiFi, nhưng Serial Monitor bị Máy chủ vả lại dòng chữ đỏ <code>Invalid Auth Token</code>. Bạn bị từ chối phục vụ (Access Denied).</td>
         </tr>
     </table>
 
-    <!-- 10. QUY TRÌNH THỰC HÀNH TỪNG BƯỚC -->
-    <h2 id="quy-trinh">10. Quy trình Thực hành Từng bước</h2>
+    <!-- 9. QUY TRÌNH THỰC HÀNH TỪNG BƯỚC -->
+    <h2 id="quy-trinh">9. Quy trình Thực hành Từng bước</h2>
     <div class="mentor-box callout">
         <span class="callout-title">Tư duy Khắc phục sự cố: Chia để Trị (Isolation Testing)</span>
-        <p>Tuyệt đối <strong>CẤM</strong> sinh viên nhảy cóc đi copy code Đám mây nạp ngay ở Lần đầu tiên. Nếu bấm Upload xong mạch không chạy, bạn sẽ hoang mang tột độ không biết do Lỏng cáp, Lỗi Driver, Rớt WiFi hay Máy chủ Blynk bị sập. <br><strong>Quy tắc Kỹ sư: Bắt buộc phải Test Cáp & Test Đèn (Pha 3) thành công rực rỡ Offline rồi mới được cấp phép bay lên Đám mây (Pha 4).</strong></p>
+        <p>Tuyệt đối cấm sinh viên nhảy cóc đi copy code Đám mây ngay Lần nạp đầu tiên. Nếu bấm Upload xong mạch không chạy, bạn sẽ hoang mang tột độ không biết do Lỏng cáp, Lỗi Driver, Rớt WiFi hay Server sập. <strong>Bắt buộc phải Test Cáp & Test Đèn (Pha 3) thành công rực rỡ offline rồi mới được cấp phép bay lên Đám mây (Pha 4).</strong></p>
     </div>
     
     <div class="section-card">
-        <h3><span class="step-number">1</span> Pha 1: Thông quan Đường ống Vật lý (Khảo sát COM Port)</h3>
-        <p><em>Mục đích: Đảm bảo cáp USB và Hệ điều hành PC giao tiếp nhận diện được phần cứng với nhau.</em></p>
+        <h3><span class="step-number">1</span> Pha 1: Thông quan Đường ống Vật lý (COM Port)</h3>
         <ol>
-            <li><strong>Thao tác:</strong> Lúc này chưa cắm cáp. Mở cửa sổ <strong>Device Manager</strong> (trên Windows, bấm phím Win, gõ Device Manager), mở mục <em>Ports (COM & LPT)</em> ra để quan sát trước.</li>
-            <li>Cắm trực diện cáp USB từ NodeMCU vào PC. <strong>Quan sát:</strong> Danh sách Device Manager có chớp nháy (Refresh) một cái không?</li>
-            <li><strong>Dấu hiệu Đúng:</strong> Nhìn trong mục <em>Ports</em> xuất hiện một dòng mới mang tên <code>USB-SERIAL CH340 (COMx)</code> hoặc <code>CP210x...</code>. (Hãy ghi nhớ con số x đó).</li>
-            <li><strong>Dấu hiệu Sai:</strong> Cắm cáp vào máy tính im ru không kêu "Ting", không có mục Ports, hoặc có biểu tượng Chấm than vàng chấm hỏi. Khắc phục: Lên Google tải cài driver CH340 hoặc thay <strong>ngay lập tức</strong> sợi cáp USB khác (vì cáp cũ bị đứt/thiếu lõi Data). Vượt ải này mới được làm bước tiếp.</li>
+            <li>Cắm trực diện cáp USB từ NodeMCU vào máy tính. Nhìn xem đèn LED xanh trên mạch có lóe lên 1 cái không. Tai nghe xem Hệ điều hành có kêu tiếng "Ting" phát hiện phần cứng không.</li>
+            <li>Mở công cụ <strong>Device Manager</strong> (Trên Windows), tìm đến cụm <em>Ports (COM & LPT)</em> mở rộng ra.</li>
+            <li>Nếu thấy dòng chữ kiểu như <code>USB-SERIAL CH340 (COM7)</code> -> Tuyệt vời, cáp tốt, Driver xịn. Ghi nhớ con số <code>COM7</code> đó vào não.</li>
+            <li>Nếu thấy cảnh báo Chấm Than Vàng, hoặc tìm mỏi mắt không thấy cụm Ports -> <span class="hl-yellow">DỪNG THỰC HÀNH!</span> Lên Google tải Driver CH340 về cài. Nếu cài vẫn không hiện, đổi ngay sợi cáp USB khác. Vượt ải này mới được làm bước tiếp.</li>
         </ol>
 
-        <h3><span class="step-number">2</span> Pha 2: Huấn luyện IDE (Tích hợp Board Package)</h3>
-        <p><em>Mục đích: Dạy phần mềm Arduino IDE biết cách biên dịch ngôn ngữ C++ sang mã máy cho cấu trúc chip ESP8266.</em></p>
+        <h3><span class="step-number">2</span> Pha 2: Cấy ghép Lõi Kiến trúc vào IDE</h3>
         <ol>
-            <li><strong>Thao tác:</strong> Mở Arduino IDE. Vào Menu <em>Tools > Board > Boards Manager</em>. Gõ tìm kiếm từ khóa <code>esp8266</code> và bấm Install (Pha này tải khá nặng, mất 1-3 phút tùy băng thông mạng).</li>
-            <li>Cài xong, đóng bảng. Vào lại đường dẫn Menu <em>Tools > Board > ESP8266 Boards</em> -> Cuộn tìm và nháy đúp đúng mã: <strong>NodeMCU 1.0 (ESP-12E Module)</strong>.</li>
-            <li>Vào Menu <em>Tools > Port</em> -> Bấm dấu tick chọn đích danh cổng <code>COMx</code> mà bạn đã điều tra ở Pha 1.</li>
+            <li>Bật Arduino IDE. Truy xuất <em>Tools > Board > Boards Manager</em>. Gõ tìm kiếm từ khóa <code>esp8266</code> và bấm Install (Pha này tải khá nặng, mất 1-3 phút).</li>
+            <li>Cài xong, vào lại đường dẫn <em>Tools > Board > ESP8266 Boards</em> -> Cuộn tìm và nháy đúp đúng mã: <strong>NodeMCU 1.0 (ESP-12E Module)</strong>.</li>
+            <li>Vào <em>Tools > Port</em> -> Bấm dấu tick chọn đích danh cổng <code>COM7</code> mà bạn đã điều tra ở Pha 1.</li>
         </ol>
 
-        <h3><span class="step-number">3</span> Pha 3: Bắt mạch Nhịp tim (Thử nghiệm Blink Local)</h3>
-        <p><em>Mục đích: Chứng minh vi điều khiển sống khỏe, nhận code được mà chưa cần đụng đến Internet. Phân lập rủi ro mạng!</em></p>
+        <h3><span class="step-number">3</span> Pha 3: Bắt mạch Nhịp tim (Local Blink Test)</h3>
+        <p><em>Mục đích: Chứng minh Phần cứng và Môi trường Biên dịch hoàn hảo, không dính dáng đến Mạng.</em></p>
         <ol>
-            <li><strong>Thao tác:</strong> Vào Menu <em>File > Examples > 01.Basics > Blink</em>. Một cửa sổ code mẫu đơn giản sẽ hiện ra.</li>
-            <li>Bấm nút mũi tên <strong>Upload (Nạp)</strong> ở thanh công cụ. Giữ nguyên hiện trường, nhìn xuống dải màn hình đen bên dưới. IDE sẽ báo <em>Compiling sketch...</em>, sau đó chạy dải phần trăm <em>Writing at... 25%... 100%</em>.</li>
-            <li><strong>Dấu hiệu Đúng:</strong> Bóng đèn LED màu xanh dương nhỏ xíu (LED_BUILTIN) hàn chìm cạnh con chip kim loại trên mạch sẽ chớp nháy đều đặn không sai 1 ly (1 giây sáng, 1 giây tắt). Chúc mừng, Pipeline Cốt lõi đã được đả thông!</li>
+            <li>Vào <em>File > Examples > 01.Basics > Blink</em>.</li>
+            <li>Bấm nút mũi tên <strong>Upload (Mũi tên chỉ sang phải)</strong> ở thanh công cụ. Giữ nguyên hiện trường, nhìn xuống dải màn hình đen. IDE sẽ báo <em>Compiling sketch...</em>, sau đó chạy phần trăm <em>Writing at... 25%... 100%</em>.</li>
+            <li><strong>Kiểm toán thực tế:</strong> Bóng đèn LED nhỏ xíu hàn chìm cạnh con chip kim loại sẽ chớp nháy đều đặn không sai 1 ly (1 giây sáng, 1 giây tắt). Chúc mừng, Pipeline Cốt lõi đã được đả thông!</li>
         </ol>
 
-        <h3><span class="step-number">4</span> Pha 4: Khai mở Quyền lực Đám Mây (Cloud Quickstart & Flash)</h3>
-        <p><em>Mục đích: Xây dựng trạm hứng dữ liệu trên Cloud và liên kết Hardware với Cloud.</em></p>
+        <h3><span class="step-number">4</span> Pha 4: Khai mở Quyền lực Đám Mây (Cloud Quickstart)</h3>
         <ol>
-            <li><strong>Thao tác trên Web:</strong> Đăng nhập <code>blynk.cloud</code> trên trình duyệt. 
-                <br>a. Tạo <strong>Template</strong> mới (Hardware: ESP8266, Conn: WiFi).
-                <br>b. Sang Tab <strong>Datastreams</strong>: Tạo 1 <em>Virtual Pin</em> (Name: Nut_Den, Pin: V0, Data Type: Integer, Min: 0, Max: 1).
-                <br>c. Sang Tab <strong>Web Dashboard</strong>: Kéo thả 1 <em>Switch</em>, cài đặt gán nó với Datastream V0 vừa tạo. Nhấn Save ở góc phải.
-                <br>d. Ra ngoài menu <strong>Devices</strong> (Hình kính lúp) -> Tạo <em>New Device</em> từ Template trên.
-                <br>e. Copy đoạn mã chứa 3 dòng <code>BLYNK_AUTH_TOKEN</code> hiện ra bảng đen vào NotePad.</li>
-            <li><strong>Thao tác trên IDE:</strong> Copy toàn bộ Code IoT ở <strong>Mục 12</strong> dán đè vào IDE. <span class="hl-yellow">Bắt buộc phải thay thế các tọa độ có dấu <code>&lt;...&gt;</code></span> bằng Token và WiFi thật của bạn. Bấm Upload.</li>
-            <li><strong>Nghiệm thu:</strong> Mở <strong>Serial Monitor</strong> (Góc trên bên phải IDE, chỉnh Baudrate 115200). Lấy tay đè nút RST cứng trên board. Serial sẽ báo quá trình kết nối và chốt câu <code>Ready (ping: ...ms)</code>. Lên App điện thoại thấy thiết bị Online. Bấm nút trên ĐT -> đèn trên mạch nháy theo ngay lập tức.</li>
+            <li>Mở Trình duyệt, bay vào <code>blynk.cloud</code> và Đăng nhập.</li>
+            <li>Định nghĩa Thiết kế: Vào <em>Templates</em> -> <strong>New Template</strong> (Điền phần cứng: ESP8266, Mạng: WiFi).</li>
+            <li>Quy hoạch Dữ liệu: Sang Tab <em>Datastreams</em>, tạo 1 <strong>Virtual Pin</strong> mới. Đặt tên V0, Data type: Integer, Max: 1. Bấm Save.</li>
+            <li>Vẽ Giao diện: Sang Tab <em>Web Dashboard</em>, nắm đầu một nút <strong>Switch</strong> thả ra màn hình và gán nó làm đại diện cho kênh V0. Nhấn Save bự góc phải.</li>
+            <li>Sinh Thiết bị Thực thể: Sang thẻ <em>Devices</em> (Hình kính lúp) -> <strong>New Device</strong> -> Chọn <em>From Template</em> vừa nặn ra.</li>
+            <li>Khung đen chứa 3 dòng Code Định danh (Auth Token) xuất hiện. Quét bôi đen và Copy chúng ra Notepad.</li>
+            <li>Đóng máy tính lại! Sẵn sàng bảo vệ Tư duy ở Mục 10 trước khi được phép nạp Code ở Mục 12.</li>
         </ol>
     </div>
 
-    <!-- 11. SINH VIÊN CẦN TRẢ LỜI TRƯỚC KHI XEM CODE -->
-    <h2 id="hoi-dap">11. ⚠️ BẮT BUỘC: VƯỢT ẢI CÂU HỎI TRƯỚC KHI XEM CODE</h2>
+    <!-- 10. HỎI ĐÁP TRƯỚC CODE -->
+    <h2 id="hoi-dap">10. ⚠️ BẮT BUỘC: VƯỢT ẢI CÂU HỎI TRƯỚC KHI CODE</h2>
     <div class="student-box callout">
-        <span class="callout-title">Gập máy tính lại và trả lời 6 câu hỏi này trước Mentor:</span>
-        <p>Nếu sinh viên không thể giải thích trôi chảy, việc chép mã C++ bên dưới chỉ là hành động của một cái máy photocopy vô tri!</p>
+        <span class="callout-title">Tấm vé Thông hành (Bảo vệ Kiến thức trước Mentor):</span>
+        <p>Sinh viên phải giải trình lưu loát 6 câu hỏi học thuật này. Nếu ú ớ, việc chép mã C++ bên dưới chỉ là hành động của một cái máy photocopy!</p>
         <ol>
-            <li>Trong quá trình nạp code (Upload) từ phần mềm IDE, sợi cáp USB đóng vai trò luân chuyển tín hiệu gì? Chuyện gì xảy ra trên Device Manager nếu bạn xài lầm một sợi "cáp sạc pin cục sạc dự phòng" dỏm?</li>
-            <li>Tại sao mạch phần cứng cầm trên tay bạn có tên gọi là NodeMCU ESP8266, nhưng trong Board Manager của IDE bạn lại phải thao tác tải một gói package tên là <code>esp8266</code>? Mục đích cốt lõi của cái Board Package đó đối với Trình biên dịch (Compiler) là gì?</li>
-            <li>Trong bài Blink, mạch vi điều khiển xuất tín hiệu điện áp ra để điều khiển Đèn LED sáng tắt. Vậy đối với con chip, đây là bài toán thao tác <strong>Input</strong> (Đầu vào) hay <strong>Output</strong> (Đầu ra)? Lệnh C++ tương ứng dùng để cấu hình chân này là gì?</li>
-            <li>Tại sao khi dòng lệnh <code>digitalWrite(LED_BUILTIN, LOW);</code> chạy thì cái đèn trên mạch lại SÁNG lên? Hãy giải thích nguyên lý Active Low (Logic Nghịch) dựa trên sự chênh lệch điện áp.</li>
-            <li>Cái nhãn <strong>V0</strong> trên hệ thống Web Blynk có phải là một cái chân kim loại chìa ra ngoài mép mạch để bạn lấy mỏ hàn nối dây điện vào không? Nếu không phải, thì tác dụng thực sự của "Virtual Pin" trong hệ thống kiến trúc IoT là để làm gì?</li>
-            <li>Hàm <code>delay(1000)</code> dùng trong bài Blink Local (Pha 3) chạy chớp tắt rất tốt và ổn định. Nhưng tại sao ở các hệ thống IoT có nối mạng WiFi như Blynk, việc quăng cái hàm <code>delay()</code> vào giữa hàm <code>loop()</code> lại bị các kỹ sư coi là một Tội ác gây đứt gãy hệ thống?</li>
+            <li>Trong hệ thống ống dẫn (Pipeline) bạn thiết lập ở Pha 1, <strong>Cổng COM Port ảo</strong> làm nhiệm vụ gì? Nếu trong quá trình thanh Upload đang chạy 50% mà bạn lỡ tay rút cáp USB ra, Arduino IDE sẽ chửi bạn bằng dòng báo lỗi màu đỏ nào?</li>
+            <li>Thuật toán "Blink" (Chớp tắt LED) ở Pha 3 là bài toán thao tác với Thiết bị Đầu ra (Output) hay Đầu vào (Input)? Lúc đó con chip đang <em>Đẩy điện áp ra</em> hay <em>Đo điện áp bên ngoài truyền vào</em>?</li>
+            <li>Cụm linh kiện <code>LED_BUILTIN</code> trên bo mạch NodeMCU được hàn sẵn theo cấu trúc <strong>Active Low</strong>. Vậy nếu đoạn code ghi lệnh <code>digitalWrite(LED_BUILTIN, LOW);</code> thì kết quả quan sát được bằng mắt là Đèn sẽ SÁNG hay TẮT? Dựa vào nguyên lý dòng điện nào?</li>
+            <li>Chuỗi mã hóa <code>BLYNK_AUTH_TOKEN</code> sinh ra nhằm mục đích gì? Cứ cho là mạch của bạn và mạch của bạn kế bên dùng chung 1 sóng WiFi, nhưng nếu bạn chép nhầm Token của bạn kế bên vào code mình, điều kỳ cục gì sẽ xảy ra khi bạn thao tác trên App?</li>
+            <li>Cái nhãn <strong>V0</strong> trên trang Web Blynk có phải là một cái chân sắt chìa ra bên ngoài rìa của Mạch in để bạn cắm sợi cáp đồng vào không? Tác dụng thực sự của "Virtual Pin" là gì?</li>
+            <li>Mạng IoT Blynk vận hành theo kiến trúc Cloud. Có phải con chip ESP8266 đang "bắn sóng trực tiếp" ngang hàng (Bluetooth/P2P) vào cái điện thoại của bạn không? Nếu không, hãy mô tả bằng miệng đường bay của gói tin từ lúc bấm nút trên ĐT cho đến khi đèn sáng.</li>
         </ol>
     </div>
 
-    <!-- 12. PHÂN TÍCH CODE THEO TỪNG KHỐI -->
-    <h2 id="phan-tich-code">12. Phân tích Mã nguồn Chuẩn theo Khối chức năng</h2>
-    <div class="section-card">
-        <p>Mã nguồn dưới đây đã được tinh chỉnh viết lại chuẩn mực, loại bỏ các thói quen xấu trôi nổi trên mạng. <br><span class="placeholder">BẪY SƯ PHẠM CỦA MENTOR: Bạn BẮT BUỘC phải Tự Tay xóa các dấu ngoặc nhọn <code>&lt; &gt;</code> và điền thông số thật của mạng nhà bạn vào. Nếu lười biếng bôi đen copy y nguyên rồi bấm Upload, Trình biên dịch IDE sẽ báo lỗi đỏ Cú pháp (Syntax Error) ngăn chặn lập tức!</span></p>
-        
-        <pre><code>/* ====================================================================
-   KHỐI 1: KHAI BÁO ĐỊNH DANH ĐÁM MÂY (CREDENTIALS)
-   - Làm gì: Cung cấp "Hộ chiếu và Căn cước" để mạch đi lọt qua cửa tường lửa của Server Blynk.
-   - Vì sao cần: Thiếu nó, Máy chủ sẽ không biết mạch này của ai, báo Invalid Token và đá văng mạch ra.
-   - Nếu sinh viên gõ sai: Mạch lên Wifi nhưng báo đỏ "Invalid Token".
-   - Sửa gì: Bôi đen và thay bằng Template ID và Auth Token lấy từ Web Blynk. 
-             (LUẬT THÉP: 3 dòng #define này phải nằm ĐỈNH CÙNG, TRƯỚC mọi dòng #include). 
-   ==================================================================== */
-#define BLYNK_TEMPLATE_ID "&lt;NHẬP_TEMPLATE_ID_CỦA_BẠN_VÀO_ĐÂY&gt;"
-#define BLYNK_TEMPLATE_NAME "&lt;NHẬP_TÊN_TEMPLATE_VÀO_ĐÂY&gt;"
-#define BLYNK_AUTH_TOKEN "&lt;NHẬP_CHUỖI_AUTH_TOKEN_BÍ_MẬT_VÀO_ĐÂY&gt;"
+    <!-- 11. CẢNH BÁO CODE MÙ QUÁNG -->
+    <h2 id="canh-bao-code">11. CHỐNG HỌC VẸT: Bẫy Lỗi Tư duy & Copy Mù Quáng</h2>
+    <div class="danger-box callout">
+        <span class="callout-title">5 "Căn Bệnh" Tố Cáo Bạn Chỉ Biết Copy-Paste ở Lab 1:</span>
+        <ol>
+            <li>Nhấn Upload, IDE rặn ra chữ màu cam <code>Timed out waiting for packet header</code>. Sinh viên luống cuống đập bàn gào lên <em>"Máy em hư rồi thầy ơi"</em> mà không biết rà soát xem lỗi nằm ở Cáp đứt, Driver chưa nạp, hay do Chip đang bị kẹt Bootloader (Cần ép xung bằng cách đè chặt nút FLASH).</li>
+            <li>Code Blynk báo Upload 100% thành công. Bấm điện thoại thấy mạch trơ ra không sáng đèn. Sinh viên lật đật bấm nút Upload nạp lại code y hệt lần 2, lần 3... mà <strong>không hề có phản xạ Mở cửa sổ Serial Monitor</strong> để khám bệnh xem Chip có bắt được sóng WiFi chưa hay đang bị sai Mật khẩu.</li>
+            <li>Nhìn vào khối code C++ trên mạng thấy một biểu thức toán học kỳ dị <code>abs(led_state - 1)</code>. Sinh viên đinh ninh nó là "Câu thần chú", nhắm mắt chép y nguyên mà không có một mảy may khái niệm nào về lý do tại sao lại phải xài Hàm Trị Tuyệt Đối ở đây. <em>(Đọc phần 12 để xem cách Phá giải thủ thuật tà đạo này)</em>.</li>
+            <li>Hổng kiến trúc Phần cứng Đám mây trầm trọng: Dám tự tin nhồi câu lệnh "ngủ đông" <code>delay(2000)</code> vào giữa vòng lặp <code>loop()</code>. Hậu quả vi xử lý bị đóng băng, rớt nhịp tim (Heartbeat timeout) với Máy chủ và văng Offline liên tục.</li>
+            <li>Mang board mạch sang xưởng thực hành khác (có cục WiFi Router khác). Mạch không thể Online được, sinh viên buông lời khẳng định: <em>"Chip của em chắc bị cháy mất rồi"</em> thay vì ý thức được việc sơ đẳng nhất là đi sửa lại mã SSID trong code.</li>
+        </ol>
+    </div>
+    
+    <div class="warning-box callout">
+        <span class="callout-title">"Hậu Quả Của Việc Chỉ Chép Code Mà Không Phân Tích:"</span>
+        <p>- <strong>Điểm Mù Học Thuật 1:</strong> <em>"App điện thoại gạt ON (bắn số 1 xuống). Tại sao đoạn code lại phải cố tình biến tấu số 1 đó thành số 0 (LOW) rồi mới đẩy ra bắt đèn sáng?"</em> <br>👉 Lời giải: Vì bạn không được học thấu đáo về bản chất vật lý <strong>Active Low</strong> của linh kiện LED cắm trên Board. Việc đảo ngược tín hiệu là thao tác (Hack) phần mềm để lật logic người dùng cho khớp với cấu trúc thiếc hàn phần cứng.</p>
+        <p>- <strong>Điểm Mù Học Thuật 2:</strong> <em>"Tôi thấy cái khối lệnh <code>BLYNK_WRITE(V0)</code> rõ ràng nằm bơ vơ ở ngoài rặng, không hề có ai gọi tên nó ở bên trong hàm <code>setup()</code> hay <code>loop()</code> cả. Tại sao khi tôi bấm điện thoại, khối lệnh này vẫn tự động kích hoạt được?"</em> <br>👉 Lời giải: Vì bạn chưa được nạp khái niệm <strong>Kiến trúc Lập trình Hướng Sự Kiện (Event-driven Architecture)</strong>. Khối lệnh đó là một Hàm Ngắt Mềm (Callback Function). Nó được Hệ điều hành nhân (Core) của thư viện Blynk giám sát ngầm và sẽ tự động "cướp cò" lôi hàm đó ra chạy mỗi khi ăng-ten tóm được Gói tin mạng chui vào đúng đường ống V0.</p>
+    </div>
 
-// Bật tính năng Ghi nhật ký hệ thống ra màn hình Serial Monitor để dễ rà soát lỗi mạng
+    <!-- 12. PHÂN TÍCH CODE -->
+    <h2 id="phan-tich-code">12. Phân tích Mã nguồn Chuẩn Học thuật (Giải phẫu Code)</h2>
+    <div class="section-card">
+        <p>Phiên bản mã nguồn này đã được <strong>Chuẩn hóa Học thuật</strong>. Tôi đã loại bỏ thủ thuật toán học "Tà đạo" <code>abs()</code> thường thấy trong các sách cũ, thay bằng Toán tử Điều kiện chuẩn mực của Kỹ sư Phần mềm. Tuyệt đối không sao chép nếu bạn chưa thấm nhuần từng dòng chú giải.</p>
+        
+        <pre><code>/* ======================================================================
+   KHỐI 1: KHAI BÁO THÔNG TIN ĐỊNH DANH (Lấy từ Device Info trên Web)
+   LUẬT THÉP: 3 dòng #define này mang tính sống còn, Bắt buộc phải đứng 
+   ĐỈNH ĐẦU của file C++, trước khi Require bất kỳ thư viện nào khác!
+   ====================================================================== */
+#define BLYNK_TEMPLATE_ID "TMPLxxxxxx"
+#define BLYNK_TEMPLATE_NAME "Tram Thu Nghiem"
+#define BLYNK_AUTH_TOKEN "chuoi_mat_ma_cuc_dai_abc123..."
+
+// Bật tính năng Ghi Nhật ký (Log) chẩn đoán tình trạng mạng ra màn hình Serial
 #define BLYNK_PRINT Serial 
 
-/* ====================================================================
-   KHỐI 2: KHAI BÁO THƯ VIỆN LÕI VÀ MẠNG WIFI
-   - Làm gì: Gọi các bộ công cụ xử lý sóng WiFi và giao thức giao tiếp đóng gói của Blynk. 
-   ==================================================================== */
+/* ======================================================================
+   KHỐI 2: TRIỆU HỒI THƯ VIỆN & CẤU HÌNH GIAO THỨC MẠNG
+   ====================================================================== */
 #include &lt;ESP8266WiFi.h&gt;
 #include &lt;BlynkSimpleEsp8266.h&gt;
 
-// Tọa độ Mạng - Sửa thành mạng phát từ điện thoại cá nhân của bạn (Dải 2.4G)
-char ssid[] = "&lt;NHẬP_TÊN_WIFI_NHÀ_BẠN&gt;";
-char pass[] = "&lt;NHẬP_PASS_WIFI_CHÍNH_XÁC&gt;";
+// Tọa độ Mạng nội bộ (Nhắc lại: ESP8266 mù hoàn toàn với sóng WiFi 5GHz)
+char ssid[] = "WIFI_NHA_EM";
+char pass[] = "MAT_KHAU_WIFI";
 
-/* ====================================================================
-   KHỐI 3: HÀM NGẮT SỰ KIỆN TỪ ĐÁM MÂY (CALLBACK HANDLER)
-   - Làm gì: Hàm này KHÔNG ĐƯỢC GỌI TRONG LOOP. Nó sẽ TỰ ĐỘNG BỊ HỆ ĐIỀU HÀNH ÉP CHẠY 
-             mỗi khi bạn bấm cái công tắc gán với V0 trên App điện thoại.
-   - Vì sao cần: Đây là cầu nối trung gian để vi điều khiển biết điện thoại đang muốn truyền lệnh gì xuống. 
-   ==================================================================== */
+/* ======================================================================
+   KHỐI 3: HÀM NGẮT BẮT SỰ KIỆN TỪ ĐÁM MÂY (CLOUD INTERRUPT / CALLBACK)
+   Trigger: Hệ điều hành tự kích hoạt khi ngón tay bạn gạt công tắc V0 trên App
+   ====================================================================== */
 BLYNK_WRITE(V0) 
 {
-  // Mở gói tin mạng ném từ trên mây xuống, lấy con số (0 hoặc 1) nhét vào biến nguyên app_state
+  // Mở hộp Gói tin mạng, bóc tách lấy con số nguyên (0 hoặc 1)
   int app_state = param.asInt(); 
 
-  // GIẢI PHẪU TƯ DUY (ĐẢO LOGIC ACTIVE LOW BẰNG TOÁN TỬ 3 NGÔI C++):
-  // Bản chất: Đèn LED_BUILTIN trên mạch bị hàn dính chết theo kiểu ACTIVE LOW (Ép mức LOW/0V thì Đèn mới Sáng).
-  // Nếu App điện thoại gửi xuống số 1 (Nghĩa là User đòi BẬT ĐÈN) -> Chip phải chọn xuất mức LOW.
-  // Nếu không (User đòi tắt, gửi số 0) -> Chip chọn xuất mức HIGH.
+  // GIẢI PHẪU TƯ DUY CẤU TRÚC ĐIỀU KHIỂN (THAY THẾ HÀM abs() CŨ LỖI THỜI):
+  // Bài toán: LED_BUILTIN bị hàn dính chết theo kiểu ACTIVE LOW (Ép LOW/0V thì Đèn Sáng).
+  // Nhưng Giao diện App lại quy định: Gạt ON -> gửi số 1. Gạt OFF -> gửi số 0.
+  // Giải pháp Toán tử 3 ngôi (Ternary Operator) chuẩn Kỹ sư:
+  // (Nếu app_state là 1) -> Chọn xuất mức LOW. (Nếu không) -> Chọn xuất mức HIGH.
   int hardware_state = (app_state == 1) ? LOW : HIGH;
   
-  // Ra lệnh vật lý xuất dòng điện áp ra chân D4 (LED_BUILTIN)
+  // Tống điện áp vật lý tương ứng ra chân GPIO để tác động lên bóng LED
   digitalWrite(LED_BUILTIN, hardware_state);
 
-  // Đẩy trạng thái ngược lên để báo cáo cho Đám mây biết phần cứng đã thi hành xong
+  // Giao thức Đồng bộ 2 chiều (Sync 2-way): Báo cáo tiến độ về Lại Máy chủ
+  // Báo cho Đám mây biết: "Đã xử lý xong phần cứng, App hãy giữ nguyên cái nút ở V0 nhé"
   Blynk.virtualWrite(V0, app_state);
 }
 
-/* ====================================================================
-   KHỐI 4: KHỞI TẠO CƠ SỞ HẠ TẦNG (SETUP)
-   - Làm gì: Thiết lập chế độ chân cắm (I/O) và xin cấp quyền kết nối mạng một lần duy nhất khi cắm điện. 
-   ==================================================================== */
+/* ======================================================================
+   KHỐI 4: THIẾT LẬP CƠ SỞ (CHẠY 1 LẦN DUY NHẤT LÚC CẤP NGUỒN BOARD)
+   ====================================================================== */
 void setup() 
 {
-  Serial.begin(115200); // Khai thông tốc độ cổng COM báo cáo lên PC
-  
-  pinMode(LED_BUILTIN, OUTPUT); // Khai báo chân chứa đèn xanh là Đầu Ra xuất điện
-  digitalWrite(LED_BUILTIN, HIGH); // Ra đòn phủ đầu: Ép tắt đèn ngay khi vừa cắm điện (Do mạch Active Low nên xuất HIGH là tắt)
+  // Khai thông đường hầm giám sát nối với máy tính ở vận tốc baud 115200
+  Serial.begin(115200); 
 
-  // Phát lệnh đàm phán cắm cờ kết nối WiFi và Cloud. 
-  // [CẢNH BÁO TỪ MENTOR]: NẾU BẠN GÕ SAI PASS WIFI, MẠCH SẼ BỊ TREO CHẾT ĐỨNG Ở DÒNG LỆNH NÀY MÃI MÃI!
+  // Thiết lập Cấu hình phần cứng: Chân D4 (chứa LED) đóng vai trò cổng Xuất Áp (OUTPUT)
+  pinMode(LED_BUILTIN, OUTPUT); 
+  
+  // Ra đòn phủ đầu: Ép đèn tắt cứng ngay khi vừa cắm điện (Nhớ lại: Xuất HIGH = Tắt Đèn)
+  digitalWrite(LED_BUILTIN, HIGH); 
+
+  // Phát lệnh Thiết lập Kết nối Sinh tử.
+  // [CẢNH BÁO WATCHDOG]: Hàm Blynk.begin() là một hàm Chặn (Blocking). 
+  // Bộ não vi xử lý sẽ bị kẹt vĩnh viễn ở dòng code này không thoát ra được
+  // nếu Mạch không bắt được sóng WiFi, hoặc bạn trót gõ sai một dấu cách của Mật khẩu.
+  // Cảnh báo: Watchdog Timer (WDT) có thể reset mạch nếu kẹt quá lâu.
   Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
 }
 
-/* ====================================================================
-   KHỐI 5: VÒNG LẶP ĐA NHIỆM BẢO TRÌ (MAINTENANCE LOOP)
-   - Làm gì: Duy trì tín hiệu sóng kết nối TCP/IP và kiểm tra hộp thư mạng liên tục hàng ngàn lần mỗi giây.
-   - Nếu sinh viên sai lầm: Cố tình nhét hàm delay(2000) vào đây để chớp đèn, dẫn tới lõi hệ thống bị "ngủ gật" 2 giây, 
-     không kịp trả lời nhịp tim (Ping) của Server -> Server sẽ đá mạch Văng mạng (Offline) ngay lập tức. 
-   ==================================================================== */
+/* ======================================================================
+   KHỐI 5: VÒNG LẶP ĐA NHIỆM VÔ TẬN (MAIN LOOP)
+   ====================================================================== */
 void loop() 
 {
-  Blynk.run(); // Cỗ máy bơm máu duy trì mạng lưới sinh tử
+  // Hàm Hạt nhân: Xử lý Gói tin (Socket), Khớp nối Sự kiện và Báo cáo Nhịp tim (Heartbeat) với Server.
+  // [CẤM TUYỆT ĐỐI]: Không nhét bất kỳ hàm delay() rác rưởi nào vào khu vực linh thiêng này.
+  // Nếu có delay(), vi xử lý sẽ "ngủ", không phản hồi kịp Heartbeat, dẫn đến đứt kết nối (Offline) và WDT Reset.
+  Blynk.run(); 
 }</code></pre>
     </div>
 
-    <!-- 13. KHÔNG ĐƯỢC COPY CODE MÙ QUÁNG -->
-    <h2 id="canh-bao-code">13. CẤM COPY MÙ QUÁNG: Bẫy Lỗi Tư duy</h2>
-    <div class="danger-box callout">
-        <span class="callout-title">Khi nào bạn CHƯA ĐƯỢC PHÉP copy code?</span>
-        <p>Chừng nào bạn chưa cài xong Driver CH340, chưa làm mạch chớp đèn nháy Local thành công, và chưa nhìn thấy Cổng COM xuất hiện chễm chệ trong menu IDE, thì mọi thao tác chép code IoT đều là vô nghĩa và tốn thời gian.</p>
-        <strong>5 Dấu hiệu "Bệnh lý" Tố cáo hệ thống do thói quen Học Vẹt:</strong>
-        <ol>
-            <li>Nhấn Upload báo văng lỗi chữ cam <code>Timed out waiting for packet header</code> nhưng sinh viên đứng đực ra gãi đầu, không biết dùng ngón tay <strong>nhấn đè nút FLASH (hoặc BOOT)</strong> trên mạch để ép xung phần cứng mở cổng nạp.</li>
-            <li>Code chạy báo Upload 100% thành công. Nôn nóng lấy ngay điện thoại ra gạt nút mà đèn mạch không sáng. Luống cuống bấm Upload chép code nạp lại chục lần thay vì bình tĩnh <strong>Mở ô Serial Monitor</strong> (Cửa sổ Kính lúp) để khám bệnh bắt mạch xem Chip có bị kẹt ở bước dò WiFi hay không.</li>
-            <li>Mạch không bắt được sóng WiFi trường học do vướng Tường lửa doanh nghiệp (802.1X), hồn nhiên kết luận "Bo mạch của em bị cháy wifi rồi" thay vì biết đường tự chủ động bật 4G điện thoại phát Hotspot.</li>
-            <li>Đọc thấy cái biểu thức toán tử <code>(app_state == 1) ? LOW : HIGH</code> nhưng không chịu hiểu tại sao lại phải lật ngược ngạo như vậy. Tự ý sửa mẹo thành <code>HIGH : LOW</code> rồi chửi đổng tại sao trên App gạt ON mà đèn vật lý lại tắt ngóm.</li>
-            <li>Dám tự tin nhồi câu lệnh "ngủ đông" <code>delay(2000)</code> vào giữa khu vực linh thiêng của vòng lặp <code>loop()</code> để làm chớp chớp đèn đồ chơi. Gây ra thảm họa đứt kết nối Server Timeout (Mất nhịp tim Heartbeat) dẫn đến mạch Crash tự khởi động lại liên tục.</li>
-        </ol>
-        <p><em>Cách dùng Trí tuệ Nhân tạo AI (ChatGPT/Gemini) đúng đắn cho môn này: Đừng gõ phím kêu AI "Viết cho tôi đoạn code nháy đèn ESP8266 bằng Blynk". Hãy ra lệnh cho AI: "Với vai trò là Chuyên gia nhúng, hãy giải thích cho tôi luồng chạy dữ liệu của hàm BLYNK_WRITE(V0) trong kiến trúc hướng sự kiện Event-driven hoạt động như thế nào?".</em></p>
-    </div>
-
-    <!-- 14. CHECKLIST TRƯỚC -->
-    <h2 id="checklist-truoc">14. Checklist Trước khi Upload / Chạy</h2>
+    <!-- 13. CHECKLIST -->
+    <h2 id="checklist">13. Checklist Nghiệm thu Hệ thống (Nghiệm thu Đường Ống)</h2>
     <div class="section-card">
-        <div class="checklist-item"><input type="checkbox"> 1. <strong>Đảm bảo Hạ tầng Mạng:</strong> Bạn đã có thông tin chính xác của một mạng WiFi sóng 2.4GHz không bị chặn Tường lửa chưa? (Tốt nhất là mạng từ điện thoại cá nhân).</div>
-        <div class="checklist-item"><input type="checkbox"> 2. <strong>Đảm bảo Vật lý:</strong> Đã cắm đúng <strong>Cáp truyền dữ liệu (Data cable)</strong> xịn và nghe tiếng máy tính PC báo "Ting" nhận diện thiết bị ngoại vi USB chưa?</div>
-        <div class="checklist-item"><input type="checkbox"> 3. <strong>Đảm bảo Toolchain IDE:</strong> Trong Menu <em>Tools</em>, Bo mạch (Board) đã được chỉ định chính xác là <code>NodeMCU 1.0 (ESP-12E Module)</code> và Port đã có dấu tick ở đúng số <code>COM...</code> chưa?</div>
-        <div class="checklist-item"><input type="checkbox"> 4. <strong>Vượt bẫy Code:</strong> Đã tự tay soi kỹ, xóa dọn dẹp các dấu ngoặc nhọn <code>&lt;...&gt;</code> và điền chuẩn xác 3 thông số định danh: Tên WiFi, Pass WiFi, Auth Token chưa?</div>
+        <h3>A. Giai đoạn Tiền Kiểm (Trước khi Click nút Upload)</h3>
+        <div class="checklist-item"><input type="checkbox"> 1. Sợi cáp USB cắm ngập cổng chưa? Cáp này đã được chứng nhận là loại xịn Truyền được Data chưa? (Kiểm định lâm sàng: Mạch chớp lóe đèn 1 cái và Loa PC phát tiếng "Ting" nhận diện).</div>
+        <div class="checklist-item"><input type="checkbox"> 2. Bảng điều khiển Arduino IDE: Thẻ <em>Tools > Board</em> đã trỏ đích danh vào <code>NodeMCU 1.0 (ESP-12E Module)</code> chưa?</div>
+        <div class="checklist-item"><input type="checkbox"> 3. Bảng điều khiển Arduino IDE: Thẻ <em>Tools > Port</em> đã đánh dấu Tick (V) màu xanh vào đúng 1 số <code>COM</code> nhận diện chưa?</div>
+        <div class="checklist-item"><input type="checkbox"> 4. Rà soát Mã nguồn: Đã dọn dẹp và dán đè chính chủ 3 thông số Tuyệt mật (Auth Token, Tên WiFi, Mật khẩu WiFi) thay cho chữ mẫu chưa?</div>
+
+        <h3>B. Giai đoạn Hậu Kiểm (Sau khi thanh Upload vọt lên 100%)</h3>
+        <div class="checklist-item"><input type="checkbox"> 1. Click trỏ chuột mở ngay công cụ <strong>Serial Monitor</strong> (Góc trên bên phải hình chiếc kính lúp), bẻ thanh thả xuống ở góc dưới bên phải chuẩn khớp <code>115200 baud</code>.</div>
+        <div class="checklist-item"><input type="checkbox"> 2. Lấy ngón tay đè mạnh nút RST (Reset) phần cứng trên mặt board. Cửa sổ Serial xả dồn dập hàng loạt dòng log, bung hình Logo Blynk bằng chữ ASCII, và chốt vinh quang bằng dòng <code>Ready (ping: ...ms)</code> (Ping báo thông chốt mạng).</div>
+        <div class="checklist-item"><input type="checkbox"> 3. Dán mắt vào Web/App Blynk, thiết bị báo cờ trạng thái <strong>Online</strong> màu xanh ngọc bích.</div>
+        <div class="checklist-item"><input type="checkbox"> 4. Thử lửa Độ Trễ (Latency): Bấm liên tục nút gạt V0 trên App điện thoại, soi trực tiếp mắt vào bóng LED màu xanh dương nhỏ xíu trên lưng mạch vật lý, nó phải chớp/tắt ngay lập tức theo nhịp tay (Độ trễ đồng bộ phải xấp xỉ < 1 giây).</div>
     </div>
 
-    <!-- 15. CHECKLIST SAU -->
-    <h2 id="checklist-sau">15. Checklist Sau khi Chạy (Nghiệm thu Đường Ống)</h2>
-    <div class="section-card">
-        <div class="checklist-item"><input type="checkbox"> 1. <strong>Kiểm định Log Dưới đất:</strong> Đã bật ngay lập tức cửa sổ <strong>Serial Monitor</strong> và chỉnh góc phải bên dưới về tốc độ <code>115200 baud</code> để theo dõi quá trình Boot chưa?</div>
-        <div class="checklist-item"><input type="checkbox"> 2. <strong>Kiểm định Bắt tay (Handshake):</strong> Sau khi bấm nút RST trên board, Serial Monitor có in ra hình Logo chữ Blynk ASCII khổng lồ và báo câu chốt hạ vinh quang <code>Ready (ping: ...ms)</code> chưa?</div>
-        <div class="checklist-item"><input type="checkbox"> 3. <strong>Kiểm định Đám mây (Cloud Status):</strong> Trên App Điện thoại (hoặc giao diện Web), biểu tượng thiết bị đã rũ bỏ màu xám, chuyển cờ sang trạng thái <strong>Online</strong> màu xanh ngọc chưa?</div>
-        <div class="checklist-item"><input type="checkbox"> 4. <strong>Test Cường độ Trễ (Latency Response):</strong> Thử bấm chọt liên tục vào nút công tắc Switch trên App, Đèn xanh nhỏ trên lưng bo mạch phản ứng Tắt/Sáng nhấp nháy có tức thì với độ trễ cực thấp (< 0.5s) chưa? Hệ thống phản hồi hoàn hảo!</div>
-    </div>
-
-    <!-- 16. DEBUG -->
-    <h2 id="debug">16. Debug và Xử lý sự cố Tiền trạm Hardware & Network</h2>
+    <!-- 14. DEBUG -->
+    <h2 id="debug">14. Debug và Xử lý sự cố Tiền trạm</h2>
     <table class="debug-table">
         <tr>
-            <th>Hiện tượng Hệ thống Báo Lỗi Nhãn quan</th>
-            <th>Nguyên nhân cốt lõi (Root Cause)</th>
-            <th>Cách Phân tích & Can thiệp Khắc phục</th>
+            <th>Dấu hiệu Bắt bệnh (Symptoms)</th>
+            <th>Căn nguyên Kỹ thuật (Root Cause)</th>
+            <th>Hướng Giải phẫu Triệt để (Resolution)</th>
         </tr>
         <tr>
-            <td>Tìm lòi mắt Không thấy xuất hiện bất kỳ số COM nào trong menu <em>Tools > Port</em>.</td>
-            <td>Gãy đứt kết nối Tầng 1: <br>1. Xài Cáp đểu (bị nhà sản xuất cắt bớt lõi truyền data D+/D-).<br>2. Chưa cài Driver chíp chuyển đổi trên Hệ điều hành.</td>
-            <td>Rút cáp ra vứt, thay ngay sợi cáp điện thoại xịn có thể chép hình vào PC. Lên Google tải <code>CH340 Driver</code> về cài đặt ép và Restart lại phần mềm IDE.</td>
+            <td>Tìm lòi con mắt không thấy bất kỳ số COM nào nhảy ra trong menu xổ xuống <em>Tools > Port</em>.</td>
+            <td>Gãy đứt Pipeline vật lý Tầng 1: Thủ phạm 90% là xài Cáp sạc "đểu" tặng kèm loa Bluetooth (bọn sản xuất đã ăn bớt 2 lõi đồng D+/D- truyền tín hiệu). Thủ phạm 10% do Hệ điều hành PC thiếu vắng Driver của chip chuyển đổi CH340.</td>
+            <td>Phi ngay ra ngoài mượn sợi cáp USB truyền Dữ liệu chính hãng của điện thoại (Samsung/Oppo). Lên Google Search tải và cài ép lại cục CH340 Driver. Khởi động nóng lại IDE.</td>
         </tr>
         <tr>
-            <td>Bấm Upload, thanh trạng thái gồng một lúc rồi văng chữ cam: <code>Timed out waiting for packet header</code>.</td>
-            <td>Chip ESP8266 bị kẹt, không chịu sập cửa Bootloader để bước vào Chế độ Nạp mã (Flash Mode).</td>
-            <td>Khi IDE hiển thị dòng <code>Connecting...</code>, lấy ngay ngón tay <strong>đè chặt cứng vào nút FLASH</strong> (hoặc BOOT) trên mép mạch cho đến khi % màu cam chạy lên thì mới buông tay ra.</td>
+            <td>IDE gồng lên một lúc rồi ộc ra dòng chữ Cam lè: <code>Timed out waiting for packet header</code> khi thanh Upload bắt đầu chạy.</td>
+            <td>IDE đã kết nối được Cổng COM, đã mồi luồng dữ liệu Firmware, nhưng não bộ Vi điều khiển đang bị "tê cứng", không chịu sập Cổng Bootloader để bước vào Chế độ Nạp (Flash Mode).</td>
+            <td>Tung Chiêu Ép Xung Vật Lý (Hardware Override): Khi IDE vừa báo xong chữ <code>Connecting...</code>, hãy dùng đầu ngón tay <strong>ấn đè nghiến vào nút FLASH</strong> (hoặc Boot) trên cạnh mạch NodeMCU. Đè yên đó cho đến khi dải phần trăm (%) bắt đầu chạy giật lên thì mới được nhả tay ra.</td>
         </tr>
         <tr>
-            <td>Mở Serial Monitor phun ra toàn bãi rác ký tự hình thoi, ô vuông <code>⸮⸮⸮</code>.</td>
-            <td>Lỗi Tốc độ đọc (Baud Rate Mismatch). Tốc độ phát của Mạch bị lệch pha so với tốc độ nghe của phần mềm PC. Tín hiệu sóng bị vỡ nát.</td>
-            <td>Sửa núm xoay nhỏ ở góc dưới cùng bên phải của Serial Monitor thành đúng thông số <code>115200</code>.</td>
+            <td>Ô Serial Monitor chỉ xả ra một bãi rác toàn các ký tự hình thoi, ô vuông, dấu chấm hỏi <code>⸮⸮⸮</code>.</td>
+            <td>Lệch Tần số Giải mã (Baud Rate Mismatch). Con chip đang phun tín hiệu thô ra ở vận tốc A, nhưng con Mắt đọc của Máy tính lại đang lờ đờ chớp ở vận tốc B. Tín hiệu bị vỡ nát.</td>
+            <td>Nhìn vào Code C++, dòng chữ <code>Serial.begin(115200);</code> quy định tốc độ là 115200. Nhưng núm xoay nhỏ dưới góc phải của Serial Monitor bạn lại đang để lệch <code>9600</code>. Chỉnh lại cho khớp thông số 115200 ngay.</td>
         </tr>
         <tr>
-            <td>Màn hình Serial treo đứng hình mãi ở dòng <code>Connecting to WiFi...</code> không thèm chạy tiếp.</td>
-            <td>Đứt gãy Khâu Bắt tay Router (WiFi Handshake): Nhập sai Pass WiFi, Hoặc sóng WiFi bị giới hạn tường lửa Firewall 802.1X của Trường học, Hoặc mạch đang cố bắt dải sóng 5GHz của cục Router xịn.</td>
-            <td>Tuyệt đối cấm xài mạng Trường/Công ty nếu bị treo cứng. Mở điện thoại cá nhân phát Hotspot băng tần 2.4GHz để test cô lập lỗi. Nhập lại Pass đơn giản (Vd: 12345678).</td>
-        </tr>
-        <tr>
-            <td>Serial báo nối được Wifi thành công, nhưng phun ra chữ đỏ <code>Invalid Auth Token</code>.</td>
-            <td>Bị Máy chủ Firebase từ chối phục vụ do mang thẻ căn cước (Token) sai lệch lên trình báo.</td>
-            <td>Vào lại web Console Blynk, click nút copy lại chính xác 100% mã Token. Đảm bảo lúc Paste dán đè vào C++ không bị dư cái khoảng trắng tàng hình nào.</td>
+            <td>Serial Monitor phun dòng chữ <code>Connecting to WiFi...</code> và treo máy vĩnh viễn ở trạng thái đó, không chịu nhúc nhích xuống dòng Ping.</td>
+            <td>Đứt gãy Khâu Bắt tay Router (WiFi Handshake): Gõ sai Pass WiFi (kẹt 1 dấu cách trắng ẩn); Bạn đang ngoan cố ép con chip công nghệ cũ này bắt mạng sóng xịn 5GHz; Hoặc bạn đang xài WiFi Chùa có chặn tường lửa trang web đăng nhập (Captive Portal) của khuôn viên Ký Túc Xá.</td>
+            <td>Đóng WiFi ngoài lại! Rút ngay điện thoại cá nhân ra, tự phát mạng chia sẻ (Mobile Hotspot sóng 2.4GHz), cấu hình Pass thật thô sơ (Vd: anhyeuem123). Khai báo lại Pass đó vào code C++ và tiến hành Nạp lại.</td>
         </tr>
     </table>
 
-    <!-- 17. TỰ ĐÁNH GIÁ -->
-    <h2 id="danh-gia">17. Câu hỏi Tự đánh giá Khắc sâu Kiến thức</h2>
+    <!-- 15. TỰ ĐÁNH GIÁ & MỞ RỘNG -->
+    <h2 id="danh-gia">15. Tự đánh giá & Mini Task Mở rộng</h2>
     <div class="section-card">
+        <h3>Bài tập Phản biện Logic (Reverse Engineering):</h3>
         <ol>
-            <li>Cổng COM (Communication Port) mà bạn chọn trong phần mềm IDE là một thiết bị ổ cắm vật lý thật sự có mặt trên mainboard máy tính hiện đại hay nó chỉ là một sản phẩm phần mềm giả lập (Virtual Port) do Driver tạo ra để đánh lừa hệ điều hành?</li>
-            <li>Quá trình "Biên dịch" (Compile) trong môi trường Arduino IDE có ý nghĩa chuyển đổi ngôn ngữ gì đối với khối óc của vi điều khiển ESP8266?</li>
-            <li>Tại sao các kỹ sư điện tử khi thiết kế mạch Nhúng lại thường ưu tiên mắc đèn LED tích hợp theo kiểu Active Low (kéo mức 0V thì sáng) thay vì thiết kế thuận theo chuẩn Active High (kích 3.3V sáng)? (Khuyến khích bạn tra cứu Google về khả năng "Sink Current" vs "Source Current" của vi điều khiển).</li>
-            <li>Trong kiến trúc dữ liệu IoT, việc đẻ ra khái niệm "Virtual Pin" (Chân Ảo) mang lại lợi ích vĩ đại, trừu tượng hóa (Abstraction) gì cho Lập trình viên thiết kế App Mobile so với việc bắt ép họ phải gọi trực tiếp vào các chân vật lý sắt thép D4, D5 của bo mạch?</li>
-            <li>Lệnh hạt nhân <code>Blynk.run()</code> ẩn mình ở trong vòng lặp <code>loop()</code> đang thực thi những nhiệm vụ ngầm (Background tasks) khổng lồ gì để máy chủ Server luôn biết chắc chắn rằng "Bo mạch này vẫn đang còn sống và sẵn sàng nhận lệnh"?</li>
+            <li>Hãy soi lại khối thuật toán xuất điện áp: <code>int hardware_state = (app_state == 1) ? LOW : HIGH; digitalWrite(LED_BUILTIN, hardware_state);</code>. <br>Tình huống giả định: Hệ thống Đầu ra (Output) vật lý bên ngoài bây giờ không phải là cái bóng đèn LED bị ngược đời hàn sẵn trên mạch nữa. Bạn vừa chi tiền mua một Cỗ Máy Bơm nước 220V đấu qua một bộ <strong>Module Relay Cách ly (Relay kích mức Active High - Bơm cực Dương (HIGH) thì Role mới đóng mạch chạy máy bơm, xả Âm (LOW) thì tắt bơm)</strong>. <br>=> <strong>Nhiệm vụ:</strong> Bạn BẮT BUỘC PHẢI SỬA CẤU TRÚC lại đoạn code Toán tử 3 ngôi trên như thế nào để Đám Mây gạt ON (1) thì róc rách bơm nước, gạt OFF (0) thì ngắt bơm? Sự có mặt của việc hoán vị <code>LOW : HIGH</code> lúc này có còn ý nghĩa không?</li>
         </ol>
-    </div>
 
-    <!-- 18. MỞ RỘNG -->
-    <h2 id="mo-rong">18. Bài tập Mở rộng / Mini Task Kỹ Sư</h2>
-    <div class="section-card">
+        <h3>Mini Tasks Chinh phục (Thực hành Cọ Xát ngay tại Phòng Lab):</h3>
         <div class="student-box callout">
-            <span class="callout-title">Mini Task 1: "Kỹ năng Sinh Tồn" Cắt đứt Cách ly Đám mây (Thực hành Local C++)</span>
-            Sự ỷ lại vào thư viện Mạng làm mờ mắt sinh viên trước bản chất thật của ngôn ngữ C++ lõi. Hãy mạnh dạn bôi đen và comment tắt bỏ (Thêm dấu <code>//</code> đằng trước) toàn bộ các dòng mã có dính líu đến chữ <code>Blynk</code> trong file code của bạn. Quét sạch xóa trắng ruột của hàm <code>loop()</code>. Lúc này mạch của bạn đã hoàn toàn mất kết nối Internet, trở thành vùng Đảo Hoang cách ly. 
-            <br>=> <strong>Nhiệm vụ Tối hậu:</strong> Bạn chỉ được phép sử dụng bộ 3 lệnh nguyên thủy nhất <code>pinMode</code>, <code>digitalWrite</code> và <code>delay()</code>. Hãy lập trình vòng lặp C++ để đèn LED tích hợp trên mạch tự động chớp tắt phát ra tín hiệu cấp cứu <strong>SOS bằng chuẩn mã Morse Quốc tế</strong> (Quy tắc chu kỳ: Chữ S gồm 3 chớp sáng siêu nhanh, Chữ O gồm 3 chớp sáng duy trì chậm, Chữ S lặp lại 3 chớp siêu nhanh. Lặp lại vô tận).
-            <br><em>Mục đích Sư phạm: Luyện khả năng làm chủ tuyệt đối xung thời gian vi mô và kiểm soát nhịp điệu Phần cứng trước khi bạn bước vào thế giới mạng phức tạp.</em>
+            <span class="callout-title">Mini Task 1: "Kỹ năng Sinh Tồn" Lên Kế hoạch Cắt Đứt Đám Mây</span>
+            Sự ỷ lại vào WiFi làm bạn mờ mắt trước bản chất thật của Code Nhúng. Hãy bôi đen và biến thành dạng Ghi chú (Thêm dấu <code>//</code> đằng trước) toàn bộ các dòng mã có dính líu đến khái niệm <code>Blynk</code> trong file của bạn. Xóa trắng ruột gan của Hàm <code>loop()</code>. Lúc này mạch của bạn đã hoàn toàn chìm vào Vùng Cách Ly, mất kết nối với Internet. Quỹ quyền lực của bạn lúc này chỉ được phép vận dụng 3 Lệnh Hàm sơ khai nhất: <code>pinMode</code>, <code>digitalWrite</code> và <code>delay()</code>. 
+            <br>=> <strong>Nhiệm vụ Tối hậu:</strong> Hãy lập trình kịch bản C++ để con đèn LED xanh tích hợp trên bảng mạch tự động chớp chớp phát ra tín hiệu Báo Nguy Cấp cứu <strong>SOS bằng Chuẩn Mã Morse Quốc tế</strong> (Chu kỳ S: 3 phát chớp siêu nhanh, Chu kỳ O: 3 phát chớp duy trì siêu chậm, Chu kỳ S: 3 phát chớp siêu nhanh). 
+            <br><em>Mục tiêu Cốt lõi của Mentor: Trừng phạt sự Lười biếng, Ép buộc sinh viên phải thấu hiểu sự tàn khốc của Quyền kiểm soát Bộ đếm Thời gian (Delay) và kỹ năng Băm Xung Cạnh (Toggle GPIO) cơ bản trước khi giao phó số phận Dự án của mình cho Mạng Đám mây.</em>
         </div>
         <div class="student-box callout">
-            <span class="callout-title">Mini Task 2: Y Học Cấy Ghép - Ánh xạ lại Chân Ảo (Tư duy Routing Mạng)</span>
-            Vào Web Dashboard của Blynk, thao tác tạo thêm 1 Virtual Pin hoàn toàn mới mang tên là <strong>V1</strong>, và kéo gắn nó cho một khối nút nhấn (Switch) thứ 2 trên giao diện.
-            <br>=> <strong>Nhiệm vụ Coding:</strong> Quay lại IDE, hãy viết tay bổ sung thêm một khối C++ mới toanh: <code>BLYNK_WRITE(V1) { ... }</code>. Nhưng ở lần này, khi bạn bấm cái nút V1 trên App, hãy ra lệnh cho 1 lỗ chân cắm khác trên bo mạch (Ví dụ lỗ chân <strong>D2</strong>) xuất mức điện áp HIGH/LOW. <br><em>(Mặc dù hiện tại trên bàn thực hành bạn chưa cắm đèn LED rời bên ngoài vào lỗ D2, nhưng hãy cứ mạnh dạn thử lập trình logic và nạp mạch. Hành động này giúp bạn thấu hiểu sâu sắc cơ chế Phân nhánh sự kiện độc lập (Event Routing) của nhiều ống dẫn Chân Ảo chạy song song cùng lúc trong hệ thống IoT lớn).</em>
+            <span class="callout-title">Mini Task 2: Y Học Cấy ghép - Dịch chuyển Bản đồ Tuyến Cáp (Pin Re-routing)</span>
+            Thao tác nhìn mãi một cái đèn LED hàn chết cứng trên board quả là một sự chịu đựng nhạt nhẽo. Hãy phá vỡ khuôn mẫu: Lục tung khay hộp linh kiện, bốc ra 1 bóng LED Rời (Tùy chọn Xanh/Đỏ/Vàng). Cắm cắm cái Chân Anode (Chân kim loại vuốt dài hơn) luồn qua một con Điện trở Cản Dòng 220Ω, rồi đâm phập thẳng vào cái Lỗ <strong>D2</strong> của Board NodeMCU. Nắm Chân Cathode (Chân kim loại cắt ngắn) phi thẳng xuống lỗ cắm GND. 
+            <br>=> <strong>Nhiệm vụ Tối hậu:</strong> Bạn phải xâm nhập Web Dashboard của Blynk, thay đổi giao diện và thiết lập lại tham chiếu của Virtual Pin V0. Quan trọng nhất: Trở về Code C++, thay đổi toàn bộ thuật toán để nó <strong>tuyệt giao và không thèm đoái hoài</strong> gì đến cái biến <code>LED_BUILTIN</code> nữa, thay vào đó Mạch phải bẻ cung luồng điện áp sang đóng cắt chính xác 100% tại chân <code>D2</code> vật lý ngoài đời thực. <br><em>(Lưu ý Ánh Sáng Tử Thần: Cần kích hoạt nếp nhăn để rà soát xem mạng lưới LED cắm rời đâm vào D2 kiểu này đang được bạn đấu mạch tuân theo chuẩn Active High hay Active Low? Có nên giữ lại cục toán tử 3 Ngôi tà đạo lật logic ở code cũ không nhé!).</em>
         </div>
     </div>
 
-    <!-- 19. MENTORING CHO GIẢNG VIÊN -->
-    <h2 id="mentor">19. Gợi ý Mentoring cho Giảng viên (Sổ tay Điều phối Thực chiến)</h2>
+    <!-- 16. MENTORING CHO GIẢNG VIÊN -->
+    <h2 id="mentor">16. Sổ tay Điều phối dành riêng cho Giảng viên / Mentor</h2>
     <div class="mentor-box callout">
-        <span class="callout-title">Kịch bản Sư phạm Điều phối Lab 1</span>
+        <span class="callout-title">Kịch bản Điều phối Thực chiến tại Lab 1 (Khởi tạo Pipeline Tầng Thấp)</span>
         <ul>
-            <li><strong>Màn Phá băng Lớp Học (5 phút Phá vỡ Lăng kính Ảo):</strong> Đừng ném sinh viên ngay vào mớ lý thuyết Slide máy chiếu tẻ nhạt. Mentor hãy mạnh dạn bước xuống, giơ tấm Board NodeMCU trần trụi lên cao, chỉ tay: <em>"Cái cục vuông bọc thiếc bự này là bộ não quái vật (Chip ESP), cục rết đen tí xíu kế bên cổng cắm này là Cổ họng Phiên dịch (Chip CH340). Nhiệm vụ xương máu của buổi hôm nay là dùng một sợi Cáp USB chuẩn ép cái Laptop của các em phải nói chuyện lọt tai được vào cái Cổ họng này!"</em>.</li>
-            <li><strong>Chiến Thuật Thủ sẵn Đạn Dược (Cable Trap):</strong> Mentor luôn phải mang theo trong túi 2-3 sợi Cáp MicroUSB xịn (loại cáp zin bóc máy chuyên kéo Data điện thoại) lên lớp. Chắc chắn 30% sinh viên dưới kia sẽ bị kẹt không nhận COM Port vì dính bẫy xài cáp sạc đểu mua ngoài cổng trường. Hãy đi "Cứu nét" thị uy bằng cách quăng cáp xịn cho các em mượn test chéo. Biến nó thành bài học cả đời về Độ tin cậy của Linh kiện Kỹ thuật.</li>
-            <li><strong>Khám xét Tư Duy Hỏi xoáy trước khi Cấp phép Code:</strong> Đi tuần tra bàn thực hành, cầm thước gõ nhẹ xuống bàn hỏi 1 sinh viên ngẫu nhiên: <em>"Mời em giải thích, tại sao gạt ON trên App là gửi lệnh Số 1 xuống, mà mã code C++ các em copy trên kia lại rắc rối ép lật nó thành biến LOW (số 0) đút vào chân đèn?"</em>. Nếu sinh viên ú ớ á khẩu -> Mentor ra lệnh dõng dạc bắt gập máy tính lại, cấm nạp code, tự dùng điện thoại mò Google định nghĩa bằng được nguyên lý điện "Active Low LED Builtin" rồi đứng lên thuyết trình lại. Sự nghiêm khắc này diệt trừ tận gốc thói quen "Thợ gõ phím".</li>
-            <li><strong>Màn Chốt chặn Cuối giờ (Bế mạc):</strong> <em>"Chúc mừng các tân kỹ sư. Hôm nay chúng ta đã đổ bê tông móng thành công một tuyến đường Ống (Data Pipeline) xuyên không gian. Các Lab 2, 3 sau này, khi gắn Cảm biến Nhiệt độ hay Động cơ, chúng ta đã có đường xá mở sẵn, chỉ việc đóng gói hàng hóa đặt lên cái Ống này cho nó tự chạy mượt mà đi thôi!"</em>.</li>
-            <li><strong>Tiêu chí Đánh giá Tuyệt đối:</strong> Chỉ cho điểm A tuyệt đối khi sinh viên chứng minh được phản xạ: Gặp lỗi không kêu gào ngay, mà Tự tay Mở bật cửa sổ Serial Monitor lên, tự chỉnh Baudrate và tự đọc Log phân tích chẩn đoán lỗi đứt đoạn mạng ở bước nào (Fail Handshake, hay Fail Token).</li>
+            <li><strong>Màn Phá Băng Thiết lập Tôn ti Trật tự (5 phút đầu):</strong> Đừng ném sinh viên vào mớ chữ lý thuyết tẻ nhạt. Giảng viên / Mentor hãy bước lên bục, nâng cao Board NodeMCU lên. Lấy ngón trỏ chỉ thẳng vào phiến chip vuông bọc khiên nhôm thiếc bự chảng nói lớn: <em>"Toàn bộ hãy nhìn lên đây, phiến thép này chứa ác thú ESP8266, nó là Não Bộ tích hợp cả năng lực Toán học Logic lẫn Bộ Xử lý Phóng Tần Sóng WiFi"</em>. Xê dịch ngón tay chỉ tiếp sang miếng chip hình con rết đen sì bằng hạt gạo nằm kẹp sát ngay miệng cổng USB: <em>"Còn đây là CH340, nó là cái Cổ Họng Phiên Dịch đóng vai trò chuyển ngữ giữa cái PC của em và Não Bộ con quái vật kia"</em>. Dõng dạc chốt mục tiêu Lab: Dạy cho Laptop của các em biết mở miệng nói chuyện hòa hợp với Não Bộ thiết bị.</li>
+            <li><strong>Cách Khắc chế "Ải Khủng Hoảng Phân Cứng" (USB Cable & COM Driver Traps):</strong> Ghi nhận thực tế, 30% quỹ thời lượng quý báu của buổi Lab 1 sẽ chìm đắm trong tiếng kêu la tuyệt vọng <em>"Máy em cắm không nhận mạch Thầy ơi"</em>. Kính thưa các Giảng viên, <strong>Hành trang lên lớp bắt buộc phải thủ sẵn 3 sợi dây Cáp MicroUSB Xịn (Loại zin bóc máy điện thoại dùng kéo File Data)</strong> dùng làm phao cứu sinh test chéo. Hãy biến lỗi mua cáp sạc "dỏm ngoài chợ" thành Bài Diễn Văn Sống Còn: <em>"Một Kỹ Sư Thiết Kế Phần Cứng chân chính không bao giờ phó thác niềm tin vào một cụm linh kiện giá rẻ chưa qua đo lường kiểm chứng. Mọi linh kiện bị tình nghi đều phải đưa vào chu trình Test Chéo Cô Lập (Cross-check Isolation Protocol)!"</em></li>
+            <li><strong>Bóc trần Ảo giác "Thợ Gõ Mã Nguồn" (Anti Copy-Paste Inspection):</strong> Khi lớp học đã rục rịch lết được đến khâu bơm Code chạy lên Đám mây Blynk. <strong>Cấm kị:</strong> Tuyệt đối không cho phép sinh viên thong thả ngả lưng bấm nút đèn sáng rồi ngồi rung đùi lướt Facebook. Giảng viên phải bật mode Tuần tra Mạng, tiến sát vào một bàn bất kỳ, chĩa thước gõ mạnh vào màn hình và hỏi xoáy: <em>"Mời em trình bày, tại sao ngón tay em vuốt trên App điện thoại gửi cái cờ số 1 (ON) xuống, mà trong thuật toán C++ em vừa Copy nó lại bắt bớ ép lấy 1 trừ đi 1 bằng 0 rồi mới phun cái con số 0 vớ vẩn đó đút vào chân đèn là thế nào?"</em>. Nếu sinh viên á khẩu mồ hôi hột, thì ra phán quyết Tịch thu Quyền Dùng Máy: Bắt sinh viên úp Laptop xuống, dùng điện thoại mở Google truy xuất ngay cụm từ khóa "Nguyên Lý ESP8266 Active Low LED Builtin" và buộc phải đứng dậy thuyết trình lại quy luật Vật lý đó cho toàn bộ Tổ viên nghe. <strong>Nếu bỏ qua sự Cứng rắn, Mầm mống của Thói Quen Nhắm Mắt Ăn Cắp Code vô hồn sẽ nảy mầm và phá nát toàn bộ hệ sinh thái của 7 Lab sau.</strong></li>
+            <li><strong>Bài Diễn văn Khép góc Tư duy (5 phút Cuối giờ):</strong> Gói gọn tầm vóc của buổi học và thả thính cho Tuần tới: <em>"Thầy ghi nhận nỗ lực của toàn đội. Ngày hôm nay, các em đã đổ bê tông cốt thép xây dựng thành công mĩ mãn một Hệ thống Đường Ống Dữ Liệu (Data Pipeline) xuyên màng không gian từ Bàn Phím PC thọc thẳng lên Đỉnh Đám mây Server. Kể từ tuần sau, ở các Lab 2, 3, 4, Cấu trúc hạ tầng này đã đổ móng quá vững chãi, trọng trách của tập thể chúng ta sẽ là Đóng gói chế tạo ra các đoàn Xe Tải chở Hàng Trọng Tải Lớn (Cảm Biến Nhiệt Ẩm, Rơ le Cắt Nguồn, Gói Tin Data) để đem đặt lên con đường Cao Tốc Ánh sáng này cho nó chạy đua bon bon!"</em>.</li>
         </ul>
-    </div>
-
-    <!-- 20. KẾT LUẬN -->
-    <h2 id="ket-luan">20. Kết luận Tổng kết Lab 1</h2>
-    <div class="section-card">
-        <p>Kết thúc chuông báo giờ của Lab 1, thứ tài sản lớn nhất và cốt lõi nhất bạn phải mang về nhà <strong>TUYỆT ĐỐI KHÔNG PHẢI</strong> là thành tích "viết được đoạn code nháy bóng đèn đồ chơi", mà đó chính là <strong>Sự Khai sáng và Thấu hiểu Bản chất Luồng chảy của Dữ liệu (The Great Pipeline)</strong>. Bạn đã tự tay dùng búa tạ thiết lập xong hạ tầng móng vuốt, từ việc thông chốt Tường lửa Driver Vật lý ở dưới PC, đến việc Cấu hình quy chuẩn Biên dịch Chéo (Cross-Compiler), và tạo cái gật đầu giao tiếp HTTPS bảo mật với cụm Máy chủ IoT Quốc tế.</p>
-        <p>Thành tựu khai thủy này đã đục thủng một lỗ hổng vĩ đại xuyên qua bức tường ranh giới giữa Thế giới Vi tính Cục bộ vô tri và Mạng lưới Không gian Đám Mây rộng lớn. Nó dọn dẹp một con đường cao tốc phẳng lì để ở Lab 2 tuần tới, bạn tự tin xắn tay áo bắt đầu cắm các linh kiện điện tử đời thật (Đèn Rời công suất, Nút nhấn cơ học, Cảm biến Nhiệt độ) vào bo mạch và tiến hành những giao dịch Giao tiếp Điện áp Mức thấp trực diện nhất.</p>
-    </div>
-
-    <!-- 21. GHI CHÚ BIÊN TẬP -->
-    <h2 id="ghi-chu">21. Ghi chú Biên tập Học thuật cho Giảng viên (Pedagogical Patch Notes)</h2>
-    <div class="note-box callout">
-        <span class="callout-title">Báo cáo Chuẩn hóa Phương pháp Sư phạm So với Bản PDF Gốc</span>
-        <p>- <strong>Phẫu thuật Loại bỏ Anti-pattern (Hàm Toán học tà đạo Đảo Logic):</strong> Trong rất nhiều tài liệu PDF cũ truyền miệng (và mã nguồn trôi nổi trên Github), để đảo ngược logic điều khiển Active Low của bóng đèn LED_BUILTIN, người ta hay dạy sinh viên dùng một mẹo toán học tối nghĩa là <code>abs(state - 1)</code>. Việc ép buộc Bộ tính toán số học ALU của lõi vi xử lý phải gồng lên chạy một hàm Toán học Trị Tuyệt Đối nặng nề chỉ để làm nhiệm vụ đảo một cái cờ logic Boolean (0/1) cơ bản là một sự vô minh, phản khoa học về thiết kế hệ thống Nhúng tối ưu. Bản HTML Chuẩn hóa này đã đại phẫu cắt bỏ khối u đó, thay thế bằng sức mạnh của <strong>Toán tử Điều kiện 3 ngôi (Ternary Operator) <code>(state == 1) ? LOW : HIGH</code></strong>. Phương án này giúp sinh viên minh bạch 100% về mặt ý nghĩa ngữ nghĩa (Semantics Code), đọc vào hiểu ngay luồng rẽ nhánh điện áp mà không cần nhíu mày suy luận giải toán.</p>
-        <p>- <strong>Chiến thuật Triệt tiêu Lỗi Ẩn (Silent Failures Elimination):</strong> Giáo trình cũ rích thường có xu hướng "nuông chiều" cung cấp sẵn Code Full điền luôn các thông số ảo kiểu <code>"YOUR_SSID"</code>. Sinh viên cầm nguyên cục đó nạp mù quáng, mạch vẫn sẽ báo biên dịch thành công (Upload Success 100%) nhưng cắm điện chạy thì hoàn toàn mù mờ không có mạng, sinh ra hàng loạt lỗi ảo giác ngốn hàng tá thời gian rà soát Debug của Mentor đi vòng quanh lớp. Bản Thiết kế mới này đã thẳng tay áp dụng cấu trúc bẫy lỗi <code>&lt;NHẬP_PASS_WIFI...&gt;</code> để kích hoạt Lỗi Cú Pháp (Syntax Error) đứt gãy chủ động. Đòn đánh tâm lý này ép buộc Sinh viên phải dừng lại, đọc code, và Tự tay tương tác Gõ sửa Mã nguồn thì mới được cấp Visa qua cửa Compile.</p>
-    </div>
-
-    <!-- BẢN QUYỀN FOOTER -->
-    <div style="text-align:center; color: #888; font-size: 0.9em; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e1e4e8;">
-        <em>Tài liệu được Chuẩn hóa Xuyên suốt Hệ thống theo định hướng Triết lý Kỹ Sư Công Nghệ (Mentor-Guided).</em><br>
-        <strong>Bản quyền tác giả © ThS. Đinh Văn Nam, Khoa Điện-Điện tử, Trường Kỹ Thuật Phenikaa, Đại học Phenikaa.</strong>
     </div>
 
 </div>
